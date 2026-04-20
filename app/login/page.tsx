@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { loginRequest } from '@/lib/api';
 import { useAuthStore } from '@/stores/auth-store';
 import { useMutation } from '@tanstack/react-query';
-import { AlertCircle, Lock, Mail } from 'lucide-react';
+import { Lock, Mail } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -29,19 +29,19 @@ export default function LoginPage() {
     });
 
     return (
-        <main className="bg-atmosphere relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-10">
-            <div className="pointer-events-none absolute inset-0">
-                <div className="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-blue-200/40 blur-3xl" />
-                <div className="absolute -right-24 top-0 h-96 w-96 rounded-full bg-indigo-200/40 blur-3xl" />
+        <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-10" style={{ background: '#f8fafc' }}>
+            <div className="pointer-events-none absolute inset-0 z-0">
+                <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-slate-200 opacity-40 blur-[120px] rounded-full" />
+                <div className="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-slate-100 opacity-60 blur-[120px] rounded-full" />
             </div>
 
-            <Card className="glass relative z-10 w-full max-w-[480px] border-white/60 shadow-ambient">
-                <CardHeader className="space-y-8 p-8 md:p-12">
+            <Card className="relative z-10 w-full max-w-[480px] bg-white/90 backdrop-blur-2xl border-slate-200/50 shadow-[0_20px_50px_rgba(15,23,42,0.08)]">
+                <CardHeader className="space-y-12 p-8 md:p-12">
                     <div className="mx-auto flex items-center gap-3">
-                        <div className="rounded-xl bg-gradient-to-br from-[#0050cb] to-[#0066ff] p-2.5 text-white shadow-lg shadow-blue-700/20">
-                            <AlertCircle className="h-5 w-5" />
+                        <div className="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center shadow-lg shadow-slate-900/10">
+                            <span className="material-symbols-outlined text-white" style={{ fontVariationSettings: "'FILL' 1" }}>architecture</span>
                         </div>
-                        <span className="font-headline text-2xl font-extrabold tracking-tight text-slate-900">
+                        <span className="font-headline text-xl font-bold tracking-tighter text-slate-900">
                             Fluid Architect
                         </span>
                     </div>
@@ -49,24 +49,21 @@ export default function LoginPage() {
                         <h1 className="font-headline text-3xl font-extrabold tracking-tight text-slate-900">
                             Welcome back
                         </h1>
-                        <p className="text-sm text-slate-500">Access your team workspace</p>
-                    </div>
+                        <p className="text-slate-500 font-body">Access your design system workspace</p>
                 </CardHeader>
 
                 <CardContent className="space-y-5 px-8 pb-2 md:px-12">
                     <div className="space-y-1.5">
-                        <label className="ml-1 text-[11px] font-bold uppercase tracking-[0.15em] text-slate-500">
+                        <label className="ml-1 text-[11px] font-bold uppercase tracking-widest text-slate-500">
                             Email Address
                         </label>
                         <div className="relative">
-                            <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                            <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">mail</span>
                             <Input
                                 type="email"
                                 placeholder="name@company.com"
-                                className="pl-10"
-                                value={formState.email}
-                                onChange={(event) =>
-                                    setFormState((prev) => ({ ...prev, email: event.target.value }))
+                                className="pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-slate-900/5 focus:border-slate-900 transition-all text-slate-900 placeholder:text-slate-400 text-sm"
+                                setFormState((prev) => ({...prev, email: event.target.value }))
                                 }
                             />
                         </div>
@@ -74,22 +71,20 @@ export default function LoginPage() {
 
                     <div className="space-y-1.5">
                         <div className="flex items-center justify-between px-1">
-                            <label className="text-[11px] font-bold uppercase tracking-[0.15em] text-slate-500">
+                            <label className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
                                 Password
                             </label>
-                            <Link href="#" className="text-[11px] font-bold text-slate-800 hover:underline">
+                            <Link href="#" className="text-[11px] font-bold text-slate-900 hover:underline">
                                 Forgot password?
                             </Link>
                         </div>
                         <div className="relative">
-                            <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                            <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">lock</span>
                             <Input
                                 type="password"
                                 placeholder="••••••••"
-                                className="pl-10"
-                                value={formState.password}
-                                onChange={(event) =>
-                                    setFormState((prev) => ({ ...prev, password: event.target.value }))
+                                className="pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-slate-900/5 focus:border-slate-900 transition-all text-slate-900 placeholder:text-slate-400 text-sm"
+                                setFormState((prev) => ({...prev, password: event.target.value }))
                                 }
                             />
                         </div>

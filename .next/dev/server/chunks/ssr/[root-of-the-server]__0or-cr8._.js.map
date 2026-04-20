@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 10, "column": 0}, "map": {"version":3,"sources":["file:///media/hoangminhduong/DATA/SongPhuong/TaskMangager/lib/query-client.ts"],"sourcesContent":["import { QueryClient } from '@tanstack/react-query';\n\nexport const queryClient = new QueryClient({\n    defaultOptions: {\n        queries: {\n            refetchOnWindowFocus: false,\n            retry: 1,\n        },\n    },\n});\n"],"names":["queryClient","defaultOptions","queries","refetchOnWindowFocus","retry"],"mappings":";;;;AAAA;;AAEO,MAAMA,cAAc,IAAI,4LAAW,CAAC;IACvCC,gBAAgB;QACZC,SAAS;YACLC,sBAAsB;YACtBC,OAAO;QACX;IACJ;AACJ"}},
-    {"offset": {"line": 28, "column": 0}, "map": {"version":3,"sources":["file:///media/hoangminhduong/DATA/SongPhuong/TaskMangager/providers/app-providers.tsx"],"sourcesContent":["'use client';\n\nimport { queryClient } from '@/lib/query-client';\nimport { QueryClientProvider } from '@tanstack/react-query';\n\nexport function AppProviders({ children }: { children: React.ReactNode }) {\n    return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;\n}\n"],"names":["AppProviders","children","client"],"mappings":";;;;;AAEA;AACA;AAHA;;;;AAKO,SAASA,aAAa,EAAEC,QAAQ,EAAiC;IACpE,qBAAO,8OAAC,6MAAmB;QAACC,QAAQ,qIAAW;kBAAGD;;;;;;AACtD"}}]
-}

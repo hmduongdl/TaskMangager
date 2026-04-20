@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[22016,["/_next/static/chunks/0qofrnlwhqyaa.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/0ka051yepewro.js"],""]
+3:I[97367,["/_next/static/chunks/0qofrnlwhqyaa.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","main",null,{"className":"bg-atmosphere flex min-h-screen items-center justify-center p-6","children":["$","div",null,{"className":"glass w-full max-w-2xl rounded-3xl border border-white/70 p-10 text-center shadow-ambient","children":[["$","h1",null,{"className":"font-headline text-4xl font-extrabold tracking-tight text-slate-900","children":"Calendar View"}],["$","p",null,{"className":"mx-auto mt-3 max-w-lg text-slate-600","children":"Lich team da co route san. O buoc tiep theo toi se gan month/week calendar va keo du lieu deadline task theo project."}],["$","$L2",null,{"href":"/dashboard","className":"mt-8 inline-block text-sm font-bold text-primary hover:underline","children":"Back to dashboard"}]]}]}],[["$","script","script-0",{"src":"/_next/static/chunks/0ka051yepewro.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"izU5DR7T1Gj7-xASxSQhF"}
+5:null

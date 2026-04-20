@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Fluid Architect - Dashboard</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#515f74",
+                        "surface-tint": "#0054d6",
+                        "tertiary": "#006645",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "surface-container-low": "#f2f3ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eaedff",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "surface-dim": "#d2d9f4",
+                        "primary-fixed": "#dae1ff",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "secondary-container": "#d5e3fc",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "on-primary-container": "#f8f7ff",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#57657a",
+                        "on-tertiary-container": "#e1ffec",
+                        "surface": "#faf8ff",
+                        "surface-bright": "#faf8ff",
+                        "surface-container-highest": "#dae2fd",
+                        "surface-variant": "#dae2fd",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-background": "#131b2e",
+                        "on-surface-variant": "#424656",
+                        "on-tertiary-fixed": "#002113",
+                        "on-surface": "#131b2e",
+                        "tertiary-container": "#008259",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "background": "#faf8ff",
+                        "surface-container-high": "#e2e7ff",
+                        "inverse-primary": "#b3c5ff",
+                        "primary": "#0050cb",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-fixed": "#d5e3fc",
+                        "primary-container": "#0066ff",
+                        "outline-variant": "#c2c6d8",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#727687",
+                        "on-primary-fixed": "#001849",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#283044"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-surface font-body text-on-surface">
+    <div class="flex min-h-screen">
+        <!-- SideNavBar Shared Component -->
+        <aside
+            class="hidden md:flex flex-col h-screen w-64 bg-[#f2f3ff] dark:bg-slate-900 py-6 sticky top-0 border-r border-outline-variant/10">
+            <div class="px-6 mb-10">
+                <div class="flex items-center gap-3">
+                    <img alt="Workspace Logo" class="w-8 h-8 rounded-lg"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnFpbukxUdRmguUr-fKMaXwZxOZt0yF5IpMBSwBH17hFg8GjW8uJ09mgOKfwDOwmha6rU07A55a7ZWeHu-H1Nu2D4GvNcEcbqEItMlCZ_ZnPXO-QeWfY-g58LgJUkcojo-AyABRma6Plb0jeX4-djh8yLXnZLRCoT3kscidk5hbbAZNWvAD50AeGRwjsWHVDx__a3FGdlM2rIlS4VKjelpIg95E0InHupd47sVGjk57-BLwujdY4l-MnDc2Bss4U9lvfzgctG8hRE" />
+                    <h1 class="text-xl font-bold font-headline text-[#0050cb] tracking-tighter">Fluid Architect</h1>
+                </div>
+                <p class="text-[10px] uppercase tracking-widest text-secondary mt-1 font-bold">Premium Workspace</p>
+            </div>
+            <nav class="flex-1 px-4 space-y-2">
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-[#0050cb] font-bold border-r-4 border-[#0050cb] bg-[#eaedff]"
+                    href="#">
+                    <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                    <span class="font-headline text-sm tracking-tight">Overview</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-500 font-medium hover:bg-[#eaedff]"
+                    href="#">
+                    <span class="material-symbols-outlined" data-icon="view_kanban">view_kanban</span>
+                    <span class="font-headline text-sm tracking-tight">Task Board</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-500 font-medium hover:bg-[#eaedff]"
+                    href="#">
+                    <span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+                    <span class="font-headline text-sm tracking-tight">Calendar</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-500 font-medium hover:bg-[#eaedff]"
+                    href="#">
+                    <span class="material-symbols-outlined" data-icon="group">group</span>
+                    <span class="font-headline text-sm tracking-tight">Team</span>
+                </a>
+            </nav>
+            <div class="px-6 mb-6">
+                <button
+                    class="w-full py-3 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-xl font-semibold shadow-lg shadow-primary/20 active:opacity-80 transition-all hover:-translate-y-0.5">
+                    New Project
+                </button>
+            </div>
+            <div class="px-4 pt-6 border-t border-outline-variant/15 space-y-2">
+                <a class="flex items-center gap-3 px-4 py-2 text-slate-500 font-medium hover:bg-[#eaedff] rounded-xl transition-all"
+                    href="#">
+                    <span class="material-symbols-outlined" data-icon="settings">settings</span>
+                    <span class="font-headline text-sm tracking-tight">Settings</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-2 text-slate-500 font-medium hover:bg-[#eaedff] rounded-xl transition-all"
+                    href="#">
+                    <span class="material-symbols-outlined" data-icon="help">help</span>
+                    <span class="font-headline text-sm tracking-tight">Support</span>
+                </a>
+            </div>
+        </aside>
+        <!-- Main Canvas -->
+        <main class="flex-1 flex flex-col min-w-0 bg-surface">
+            <!-- TopAppBar Shared Component -->
+            <header
+                class="w-full h-16 sticky top-0 z-40 bg-white/80 backdrop-blur-md flex items-center justify-between px-8 shadow-[0_2px_10px_rgba(19,27,46,0.02)] border-b border-outline-variant/10">
+                <div class="flex items-center gap-4 flex-1">
+                    <div class="relative w-full max-w-md">
+                        <span
+                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+                        <input
+                            class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-sm focus:ring-2 focus:ring-primary/30 transition-all"
+                            placeholder="Search tasks or files..." type="text" />
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button class="hover:bg-slate-100 rounded-full p-2 text-slate-600 transition-all relative">
+                        <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                        <span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+                    </button>
+                    <button class="hover:bg-slate-100 rounded-full p-2 text-slate-600 transition-all">
+                        <span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+                    </button>
+                    <div class="h-8 w-[1px] bg-outline-variant/20 mx-2"></div>
+                    <div class="flex items-center gap-3 pl-2 cursor-pointer group">
+                        <div class="text-right hidden sm:block">
+                            <p class="text-xs font-bold text-on-surface leading-none">Alex Sterling</p>
+                            <p class="text-[10px] text-secondary">Lead Architect</p>
+                        </div>
+                        <img alt="User Profile" class="w-10 h-10 rounded-full border-2 border-white shadow-sm"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNTff9Gwoyls5aJiekLbNvtJctNDvbY4o-exPiF9pR1aTE3KNzfaFXYErIounJYniQNHV0xfxoZoooq_ZhZKv2I0yRb3os1CwKrxFmehinrH1tEqeH0HA7ESGnXV1EwadlcRj1eojd0T9Dx_UQkHLeXtsUiBUifcbBf-4KUl-r0L2lQNb5RCE7RSDKduNOZgHjFVRqcDZKGe0GONulHCugPw5CpLkYKk64yTR0xy7NhGY89TezcXPnuYe_Ukf0i79Q0Psiz-HcJDs" />
+                    </div>
+                </div>
+            </header>
+            <!-- Dashboard Content -->
+            <div class="p-8 space-y-8 max-w-7xl mx-auto w-full">
+                <!-- Statistical Counters -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div
+                        class="bg-surface-container-lowest p-5 rounded-2xl flex items-center gap-4 border border-outline-variant/10 shadow-sm">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                            <span class="material-symbols-outlined">assignment</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-secondary uppercase tracking-wider">Total Tasks</p>
+                            <p class="text-2xl font-black font-headline">156</p>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-surface-container-lowest p-5 rounded-2xl flex items-center gap-4 border border-outline-variant/10 shadow-sm">
+                        <div class="w-12 h-12 bg-tertiary/10 rounded-xl flex items-center justify-center text-tertiary">
+                            <span class="material-symbols-outlined">check_circle</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-secondary uppercase tracking-wider">Completed</p>
+                            <p class="text-2xl font-black font-headline">124</p>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-surface-container-lowest p-5 rounded-2xl flex items-center gap-4 border border-outline-variant/10 shadow-sm">
+                        <div
+                            class="w-12 h-12 bg-surface-tint/10 rounded-xl flex items-center justify-center text-surface-tint">
+                            <span class="material-symbols-outlined">hourglass_empty</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-secondary uppercase tracking-wider">In Progress</p>
+                            <p class="text-2xl font-black font-headline">28</p>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-surface-container-lowest p-5 rounded-2xl flex items-center gap-4 border border-outline-variant/10 shadow-sm">
+                        <div class="w-12 h-12 bg-error/10 rounded-xl flex items-center justify-center text-error">
+                            <span class="material-symbols-outlined">warning</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-secondary uppercase tracking-wider">Overdue</p>
+                            <p class="text-2xl font-black font-headline">4</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-grid">
+                    <!-- Column 1: Main Insights & Projects -->
+                    <div class="space-y-8">
+                        <!-- Progress Chart Widget (Area Chart Style) -->
+                        <section
+                            class="bg-surface-container-lowest p-8 rounded-[2.5rem] border border-outline-variant/10 shadow-sm">
+                            <div class="flex justify-between items-center mb-8">
+                                <div>
+                                    <h3 class="font-headline text-xl font-bold">Team Performance</h3>
+                                    <p class="text-sm text-secondary">Task completion velocity over the last 7 days</p>
+                                </div>
+                                <select
+                                    class="bg-surface-container-low border-none rounded-lg text-xs font-bold px-3 py-1.5 focus:ring-1 focus:ring-primary">
+                                    <option>Weekly</option>
+                                    <option>Monthly</option>
+                                </select>
+                            </div>
+                            <div class="relative h-64 w-full">
+                                <!-- SVG-based Area Chart Visualization (Recharts Style) -->
+                                <svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 700 200">
+                                    <defs>
+                                        <lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+                                            <stop offset="0%" stop-color="#0050cb" stop-opacity="0.3"></stop>
+                                            <stop offset="100%" stop-color="#0050cb" stop-opacity="0"></stop>
+                                        </lineargradient>
+                                    </defs>
+                                    <path d="M0,160 Q100,140 200,100 T400,60 T700,40 L700,200 L0,200 Z"
+                                        fill="url(#chartGradient)"></path>
+                                    <path d="M0,160 Q100,140 200,100 T400,60 T700,40" fill="none" stroke="#0050cb"
+                                        stroke-width="3"></path>
+                                    <!-- Data Points -->
+                                    <circle cx="0" cy="160" fill="white" r="4" stroke="#0050cb" stroke-width="2">
+                                    </circle>
+                                    <circle cx="200" cy="100" fill="white" r="4" stroke="#0050cb" stroke-width="2">
+                                    </circle>
+                                    <circle cx="400" cy="60" fill="white" r="4" stroke="#0050cb" stroke-width="2">
+                                    </circle>
+                                    <circle cx="700" cy="40" fill="white" r="4" stroke="#0050cb" stroke-width="2">
+                                    </circle>
+                                </svg>
+                                <div class="flex justify-between mt-4 px-2">
+                                    <span class="text-[10px] font-bold text-secondary">Mon</span>
+                                    <span class="text-[10px] font-bold text-secondary">Tue</span>
+                                    <span class="text-[10px] font-bold text-secondary">Wed</span>
+                                    <span class="text-[10px] font-bold text-secondary">Thu</span>
+                                    <span class="text-[10px] font-bold text-secondary">Fri</span>
+                                    <span class="text-[10px] font-bold text-secondary">Sat</span>
+                                    <span class="text-[10px] font-bold text-secondary">Sun</span>
+                                </div>
+                            </div>
+                        </section>
+                        <!-- Active Projects -->
+                        <div>
+                            <div class="flex justify-between items-end mb-6">
+                                <h3 class="font-headline text-2xl font-extrabold tracking-tight">Active Projects</h3>
+                                <button class="text-primary text-sm font-bold flex items-center gap-1 group">
+                                    All Projects <span
+                                        class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Project Card 1 -->
+                                <div
+                                    class="bg-surface-container-lowest p-6 rounded-[1.5rem] border border-outline-variant/10 hover:shadow-lg transition-all duration-300">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <div class="p-2 bg-primary-fixed rounded-xl">
+                                            <span class="material-symbols-outlined text-primary"
+                                                data-icon="architecture">architecture</span>
+                                        </div>
+                                        <span
+                                            class="px-3 py-1 bg-primary-fixed text-on-primary-fixed-variant text-[10px] font-bold rounded-full uppercase tracking-widest">In
+                                            Progress</span>
+                                    </div>
+                                    <h4 class="font-headline font-bold text-lg mb-1">Urban Oasis Center</h4>
+                                    <p class="text-secondary text-sm mb-6 line-clamp-2">Redesigning the central plaza
+                                        with sustainable materials and water features.</p>
+                                    <div class="flex justify-between items-center">
+                                        <div class="flex -space-x-2">
+                                            <img alt="Member"
+                                                class="w-8 h-8 rounded-full border-2 border-surface-container-lowest"
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuARMNRCZbDv0HTfRhzTW5uW2wx-lIHWggwy-exhjh68eal16gVdmo2LtgiTHdP_SNi8c2ntXDbTWCy5UKmctxGMgGY9JyxKA5DEZezCoJSOHSHG605ELoG0Z1sqrojwQwbUCMOtieDKRDcq7C5F7Cj8TCIJAeMdHLWMUHPh8L1A1GQBSwmBpvgF2Q39nbXeiAjVH_kvc36t43m0PvMCJZcSjFo7QpOii1_MIAl_dTKUIWeUBUsZIYx9GdjJH1Q-YHPLK16rjt_nxR4" />
+                                            <img alt="Member"
+                                                class="w-8 h-8 rounded-full border-2 border-surface-container-lowest"
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJfYMoqLzDmrMJsmtejWDiDQ01joXJY2UEd1rRIKqj1laCKnwqmLiJoXi_x3V7meLrIPZWOBdr8aUgYz4UgCz0JKklv1a4R-sKPVCbmtfr-C4fF7nVgxMuOYYohhNJuoAr2bQRUJVqEItIGwkCVozcrWkiRtgMokakCHE2DfdVXnfxA3dQ_lrxRe-B1LNjf8qNd--ClyGsIYIDevsHbnR9UeAP4MYhG5M3-4KRrXpl9NcQxn2VvlMEvVtr4UhHerwtDz1fwxMykBc" />
+                                            <div
+                                                class="w-8 h-8 rounded-full bg-surface-container-highest border-2 border-surface-container-lowest flex items-center justify-center text-[10px] font-bold text-on-surface-variant">
+                                                +3</div>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-[10px] text-secondary font-bold uppercase tracking-wider">Due
+                                                Date</p>
+                                            <p class="text-sm font-bold">Oct 24</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Project Card 2 -->
+                                <div
+                                    class="bg-surface-container-lowest p-6 rounded-[1.5rem] border border-outline-variant/10 hover:shadow-lg transition-all duration-300">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <div class="p-2 bg-tertiary-fixed rounded-xl">
+                                            <span class="material-symbols-outlined text-on-tertiary-fixed-variant"
+                                                data-icon="auto_awesome">auto_awesome</span>
+                                        </div>
+                                        <span
+                                            class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold rounded-full uppercase tracking-widest">Near
+                                            Done</span>
+                                    </div>
+                                    <h4 class="font-headline font-bold text-lg mb-1">Skyline Residences</h4>
+                                    <p class="text-secondary text-sm mb-6 line-clamp-2">Interior modular design for
+                                        high-rise luxury apartments in Tokyo.</p>
+                                    <div class="flex justify-between items-center">
+                                        <div class="flex -space-x-2">
+                                            <img alt="Member"
+                                                class="w-8 h-8 rounded-full border-2 border-surface-container-lowest"
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz-YI9z6AxYiP8Ly1SFY_1Gp0BofKd_IU8W0Hjqp28tWsHShNgmQtAG1Wc1_jfMbISbBfPVGlGQP9U2tIxjgl4u8m4dZhQVczLas-zvvoN-zVAyE1gdN97VLk8qDKxJJceOp9RvkjdNr0gl2kvtv7MBbaK76D4FddOOB0NZf-yx_DJ4Fc9GKUXeD9SllPIzI00ttRNdWQKWOTxH4np9Tzf4QJ_R6U3wFEWtg-VnDdfpLIFCUS5PETbT0L6MJFRCbeG2H5hqXAsi0A" />
+                                            <img alt="Member"
+                                                class="w-8 h-8 rounded-full border-2 border-surface-container-lowest"
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTZ7aDZBbJIPCKzThuXMFLlgsKoU-PFw_zkBBYdkYs2lkneFjENYdLh9VEQA4ps0_UcsMxGkTk0CmQDiIqlqZm3yfkId1Y0yXSltE7dgV4o3TGj78pLWmwHs-S2Ap975YlERHek8DnCwU4V1ubkQcuU0bLL1DywzdR0HLl3sGrjcLTaYhupoO0nVhoQtmOrSFj3Hk2fWkClyO3719XU7e49rRx_-56wL78KcKIHPojkhepiEewSVtS7EO1IZRISatVrCSQX4X3Qhs" />
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-[10px] text-secondary font-bold uppercase tracking-wider">Due
+                                                Date</p>
+                                            <p class="text-sm font-bold">Nov 02</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Column 2: Tasks & Feed -->
+                    <div class="space-y-8">
+                        <!-- Overdue/Upcoming Tasks Widget -->
+                        <section
+                            class="bg-surface-container-lowest p-8 rounded-[2.5rem] border border-outline-variant/10 shadow-sm">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="font-headline text-xl font-bold">Deadline Monitor</h3>
+                                <span
+                                    class="px-2 py-1 bg-error-container text-on-error-container text-[10px] font-bold rounded-md">4
+                                    Urgent</span>
+                            </div>
+                            <div class="space-y-4">
+                                <!-- Overdue Task -->
+                                <div class="p-4 bg-error/5 rounded-2xl border-l-4 border-error flex gap-4">
+                                    <div class="mt-1">
+                                        <span class="material-symbols-outlined text-error"
+                                            data-icon="event_busy">event_busy</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-bold text-sm">Site Survey Report</p>
+                                        <p class="text-[10px] text-error font-bold uppercase">Overdue 2 Days</p>
+                                        <div class="mt-3 flex justify-between items-center">
+                                            <span class="text-[10px] text-secondary">Urban Oasis</span>
+                                            <button
+                                                class="px-3 py-1 bg-error text-white text-[10px] font-bold rounded-lg">Submit
+                                                Now</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Upcoming Task -->
+                                <div
+                                    class="p-4 bg-surface-container-low rounded-2xl border-l-4 border-primary flex gap-4">
+                                    <div class="mt-1">
+                                        <span class="material-symbols-outlined text-primary"
+                                            data-icon="schedule">schedule</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-bold text-sm">Client Presentation</p>
+                                        <p class="text-[10px] text-primary font-bold uppercase">Today • 4:30 PM</p>
+                                        <div class="mt-3 flex justify-between items-center">
+                                            <span class="text-[10px] text-secondary">Skyline Resid.</span>
+                                            <span
+                                                class="material-symbols-outlined text-slate-400 text-sm">arrow_forward</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Upcoming Task -->
+                                <div
+                                    class="p-4 bg-surface-container-low rounded-2xl border-l-4 border-tertiary flex gap-4">
+                                    <div class="mt-1">
+                                        <span class="material-symbols-outlined text-tertiary"
+                                            data-icon="event">event</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-bold text-sm">Material Sourcing</p>
+                                        <p class="text-[10px] text-tertiary font-bold uppercase">Tomorrow</p>
+                                        <div class="mt-3 flex justify-between items-center">
+                                            <span class="text-[10px] text-secondary">General Task</span>
+                                            <span
+                                                class="material-symbols-outlined text-slate-400 text-sm">arrow_forward</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                        <!-- Recent Team Activities Feed Widget -->
+                        <section class="bg-surface-container p-8 rounded-[2.5rem] border border-outline-variant/10">
+                            <h3 class="font-headline text-xl font-bold mb-6">Recent Team Activities</h3>
+                            <div
+                                class="space-y-6 relative before:absolute before:left-[1.25rem] before:top-2 before:bottom-2 before:w-[1px] before:bg-outline-variant/30">
+                                <!-- Activity Item -->
+                                <div class="relative pl-10">
+                                    <div
+                                        class="absolute left-0 top-0 w-10 h-10 rounded-full border-4 border-surface-container overflow-hidden z-10">
+                                        <img alt="Michael" class="w-full h-full object-cover"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuArPnuQHc6mZe3590F-11zxFEYZA9_bGJw4ZZYPV_9jxzJFC74iS5pjcigS2HDwUU9PzxxhXTYcUFxGSRQ8Ey-GL2uGgX_88jLIw3yVSU5tOELR1nW5Im87XlisIyvBURyeFgqu7TPcTGr4JZ4iJDuPdrsm2p8uDVknOaYahRsRQOEa46BWpqm-EddAHc1wK-m_LgYilLdLAcbfZ8CWZ4gjuUvyIJ1ACrczUwqGjM-w__6FRlkTMv_PRpb7tJ4hUjS4N2rlq2Skjhc" />
+                                    </div>
+                                    <div>
+                                        <p class="text-sm"><span class="font-bold">Michael Lee</span> uploaded <span
+                                                class="font-bold text-primary">4 new renders</span></p>
+                                        <p class="text-[10px] text-secondary mt-1 font-medium">12 minutes ago • Urban
+                                            Oasis</p>
+                                    </div>
+                                </div>
+                                <!-- Activity Item -->
+                                <div class="relative pl-10">
+                                    <div
+                                        class="absolute left-0 top-0 w-10 h-10 rounded-full border-4 border-surface-container overflow-hidden z-10">
+                                        <img alt="Rachel" class="w-full h-full object-cover"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmwI0OttqsMB6oNSvFe00FTpWmXw2VqUWLTsQVdKMM6NKE91xDJvoTjjQXd38knMVbtHc-ZqJyUk7i30-Xbh-H3a-hA0nk4Y_wd3hQZjGD0tyT8LS5USWeRvxMCuTwC6tEexB737FN8eesZKLhQ4HVSOFsOPtsGwS_XGEyJNS2kZjf6bEkXhlAUysiSwFkpCAn9ukNolRFNENeXp29C0XobdHIJXqtQQCHqT1T69t0M3GhoLpN-kwAnoe5XoHKj_P_H3FVwzoT8pA" />
+                                    </div>
+                                    <div>
+                                        <p class="text-sm"><span class="font-bold">Rachel Kim</span> moved <span
+                                                class="font-bold">Floor Plan V2</span> to <span
+                                                class="text-tertiary font-bold">Approved</span></p>
+                                        <p class="text-[10px] text-secondary mt-1 font-medium">2 hours ago • Skyline
+                                            Resid.</p>
+                                    </div>
+                                </div>
+                                <!-- Activity Item -->
+                                <div class="relative pl-10">
+                                    <div
+                                        class="absolute left-0 top-0 w-10 h-10 rounded-full border-4 border-surface-container overflow-hidden z-10">
+                                        <div class="w-full h-full bg-primary-fixed flex items-center justify-center">
+                                            <span class="material-symbols-outlined text-xs text-primary">forum</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm"><span class="font-bold">Team Chat</span>: New discussion
+                                            started on <span class="font-bold text-primary">Japanese Zen Gardens</span>
+                                        </p>
+                                        <p class="text-[10px] text-secondary mt-1 font-medium">Yesterday • Internal
+                                            Resource</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button
+                                class="w-full mt-6 py-2 text-primary font-bold text-xs uppercase tracking-widest hover:bg-white/50 rounded-xl transition-all">View
+                                All Activity</button>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Mobile Navigation -->
+    <nav
+        class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white/80 backdrop-blur-md flex items-center justify-around px-6 z-50 border-t border-outline-variant/10">
+        <a class="text-primary flex flex-col items-center" href="#">
+            <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+            <span class="text-[10px] font-bold">Home</span>
+        </a>
+        <a class="text-slate-400 flex flex-col items-center" href="#">
+            <span class="material-symbols-outlined" data-icon="view_kanban">view_kanban</span>
+            <span class="text-[10px] font-medium">Board</span>
+        </a>
+        <div class="relative -top-6">
+            <button class="w-14 h-14 bg-primary text-white rounded-2xl shadow-xl flex items-center justify-center">
+                <span class="material-symbols-outlined" data-icon="add">add</span>
+            </button>
+        </div>
+        <a class="text-slate-400 flex flex-col items-center" href="#">
+            <span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+            <span class="text-[10px] font-medium">Events</span>
+        </a>
+        <a class="text-slate-400 flex flex-col items-center" href="#">
+            <span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+            <span class="text-[10px] font-medium">Profile</span>
+        </a>
+    </nav>
+</body>
+
+</html>

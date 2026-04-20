@@ -3,3 +3,14 @@ node_modules
 .env
 
 /generated/prisma
+
+# Frontend build/cache artifacts
+.next
+.turbo
+out
+
+# Generic logs
+*.log
+
+# Backend build artifacts
+backend/dist

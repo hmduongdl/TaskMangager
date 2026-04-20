@@ -27,7 +27,7 @@ Tài liệu backend chi tiết:
 
 ```bash
 npm install
-NEXT_PUBLIC_API_BASE_URL=http://localhost:3000/api npm run dev
+NEXT_PUBLIC_API_BASE_URL=http://localhost:3000/api npm run dev -- -p 3001
 ```
 
 Frontend routes chính:

@@ -11,6 +11,7 @@ export default function LoginPage() {
     const router = useRouter();
     const setSession = useAuthStore((state) => state.setSession);
     const [formState, setFormState] = useState({ email: '', password: '' });
+    const [showPassword, setShowPassword] = useState(false);
 
     const loginMutation = useMutation({
         mutationFn: () =>
@@ -121,10 +122,10 @@ export default function LoginPage() {
                                         lock
                                     </span>
                                     <input
-                                        type="password"
-                                        name="password"
+                                        className="w-full pl-11 pr-12 py-3.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-slate-900/5 focus:border-slate-900 outline-none transition-all text-slate-900 placeholder:text-slate-400 text-sm"
                                         placeholder="••••••••"
-                                        className="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-slate-900/5 focus:border-slate-900 outline-none transition-all text-slate-900 placeholder:text-slate-400 text-sm"
+                                        type={showPassword ? "text" : "password"}
+                                        required
                                         value={formState.password}
                                         onChange={(e) =>
                                             setFormState((prev) => ({
@@ -133,10 +134,21 @@ export default function LoginPage() {
                                             }))
                                         }
                                     />
+                                    <button
+                                        type="button"
+                                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-900 transition-colors"
+                                        onMouseDown={() => setShowPassword(true)}
+                                        onMouseUp={() => setShowPassword(false)}
+                                        onMouseLeave={() => setShowPassword(false)}
+                                    >
+                                        <span className="material-symbols-outlined text-[20px]">
+                                            {showPassword ? 'visibility_off' : 'visibility'}
+                                        </span>
+                                    </button>
                                 </div>
                                 {loginMutation.isError && (
                                     <p className="text-[11px] text-red-500 font-medium ml-1">
-                                        Password must be at least 8 characters
+                                        {loginMutation.error?.message || 'Invalid email or password.'}
                                     </p>
                                 )}
                             </div>
@@ -232,7 +244,7 @@ export default function LoginPage() {
                     <div className="bg-slate-50 p-6 text-center border-t border-slate-100">
                         <p className="text-sm text-slate-500 font-medium">
                             New to the platform?{' '}
-                            <Link href="#" className="text-slate-900 font-bold hover:underline ml-1">
+                            <Link href="/register" className="text-slate-900 font-bold hover:underline ml-1">
                                 Create an account
                             </Link>
                         </p>

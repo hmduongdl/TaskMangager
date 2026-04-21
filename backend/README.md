@@ -2,8 +2,8 @@
 
 Backend API cho hệ thống quản lý công việc team, tập trung vào các module:
 - Authentication: đăng ký, đăng nhập, lấy thông tin user hiện tại
-- Projects: tạo và lấy danh sách dự án
-- Tasks: tạo, lọc, cập nhật task theo project/assignee/status/priority
+- Projects: tạo, lấy danh sách, cập nhật, xóa dự án
+- Tasks: tạo, lọc, cập nhật, xóa task theo project/assignee/status/priority
 
 ## 1. Data Model
 
@@ -59,11 +59,14 @@ Auth:
 
 Projects:
 - POST /api/projects
-- GET /api/projects
+- GET /api/projects?page=&limit=&sortBy=(name|id)&sortOrder=(ASC|DESC)
 - GET /api/projects/:id
+- PATCH /api/projects/:id
+- DELETE /api/projects/:id
 
 Tasks:
 - POST /api/tasks
-- GET /api/tasks?projectId=&assigneeId=&status=&priority=
+- GET /api/tasks?projectId=&assigneeId=&status=&priority=&page=&limit=&sortBy=(dueDate|title|status|priority)&sortOrder=(ASC|DESC)
 - GET /api/tasks/:id
 - PATCH /api/tasks/:id
+- DELETE /api/tasks/:id

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Create Account | Stratos Pro</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "on-error": "#ffffff",
+                        "tertiary": "#006645",
+                        "surface-container-low": "#f2f3ff",
+                        "primary-fixed": "#dae1ff",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-variant": "#dae2fd",
+                        "surface-bright": "#faf8ff",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#d2d9f4",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "surface-container-highest": "#dae2fd",
+                        "surface": "#faf8ff",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#283044",
+                        "surface-container": "#eaedff",
+                        "primary-container": "#0066ff",
+                        "surface-tint": "#0054d6",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#e1ffec",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "primary": "#0050cb",
+                        "outline-variant": "#c2c6d8",
+                        "on-surface": "#131b2e",
+                        "on-surface-variant": "#424656",
+                        "background": "#faf8ff",
+                        "on-background": "#131b2e",
+                        "tertiary-container": "#008259",
+                        "tertiary-fixed": "#6ffbbe",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "on-primary-fixed": "#001849",
+                        "inverse-primary": "#b3c5ff",
+                        "on-primary-container": "#f8f7ff",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-secondary-container": "#57657a",
+                        "secondary-fixed": "#d5e3fc",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "secondary": "#515f74",
+                        "outline": "#727687",
+                        "on-tertiary-fixed": "#002113",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "secondary-container": "#d5e3fc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .editorial-gradient {
+            background: linear-gradient(135deg, #0050cb 0%, #0066ff 100%);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+
+<body class="bg-surface font-body text-on-surface min-h-screen flex items-center justify-center p-6 md:p-12">
+    <!-- Main Container -->
+    <main class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Branding & Context (The "Editorial" Side) -->
+        <section class="hidden lg:flex flex-col justify-center space-y-10 pr-12">
+            <div class="space-y-4">
+                <span class="text-primary font-headline font-bold tracking-widest text-sm uppercase">Fluid
+                    Architect</span>
+                <h1 class="text-6xl font-headline font-extrabold text-on-surface leading-[1.1] tracking-tight">
+                    Build your <span class="text-primary">vision</span> with precision.
+                </h1>
+                <p class="text-on-surface-variant text-lg max-w-md leading-relaxed">
+                    Experience a workspace designed for focus. Tonal depth meets cinematic utility for the modern
+                    professional.
+                </p>
+            </div>
+            <!-- Descriptive Image Container -->
+            <div class="relative w-full aspect-[4/3] rounded-full overflow-hidden shadow-2xl">
+                <img alt="Workspace inspiration" class="object-cover w-full h-full"
+                    data-alt="Modern minimalist architectural office space with large windows, soft natural morning light, and premium wooden furniture in a clean workspace"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHLQ_tnWlg-q2kd5If5gUGItoB-VuWed6p5orMbry-75QooK_nxgjz2S_Rlnbp990OhJ7CjOp0s3Cp0W4nlSYLKKwac69GOlsizsmvsrlY8FWwsF74ZryA6gY-GppWFPBiJvg9xGd9Flm82dgnPu6LXVy6_OHfYptrzV9ikpSvGHDA7uGJuh-UpPjvsHYjLfjK_rwX9xz82NQHUnx0yz0lrBP2LgGjKrM8p9D1-SaqbD7B3_mCEeibBSUB_vdDGPLNnqydZnnLcMU" />
+                <div class="absolute inset-0 bg-primary/10 mix-blend-multiply"></div>
+            </div>
+        </section>
+        <!-- Signup Card Container -->
+        <section class="flex justify-center w-full">
+            <div
+                class="w-full max-w-md bg-surface-container-lowest rounded-full p-8 md:p-12 shadow-[0_20px_40px_rgba(19,27,46,0.06)] relative overflow-hidden">
+                <!-- Background Accent (Subtle Tonal Shift) -->
+                <div class="absolute -top-24 -right-24 w-48 h-48 bg-primary-fixed/30 rounded-full blur-3xl"></div>
+                <div class="relative z-10">
+                    <header class="mb-10">
+                        <div class="flex items-center gap-2 mb-6 lg:hidden">
+                            <span class="material-symbols-outlined text-primary text-3xl"
+                                data-icon="architecture">architecture</span>
+                            <span class="font-headline font-extrabold text-2xl text-primary tracking-tight">Stratos
+                                Pro</span>
+                        </div>
+                        <h2 class="text-3xl font-headline font-bold text-on-background tracking-tight mb-2">Create
+                            Account</h2>
+                        <p class="text-on-surface-variant font-medium">Join the elite ecosystem of builders.</p>
+                    </header>
+                    <form class="space-y-6">
+                        <!-- Full Name Field -->
+                        <div class="space-y-2">
+                            <label
+                                class="block text-xs font-headline font-bold text-on-surface-variant uppercase tracking-wider px-1"
+                                for="username">Username</label>
+                            <input
+                                class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-primary/30 focus:bg-surface-container-lowest transition-all duration-200"
+                                id="username" name="username" placeholder="alex_sterling" type="text" />
+                        </div>
+                        <!-- Email Address Field -->
+                        <div class="space-y-2">
+                            <label
+                                class="block text-xs font-headline font-bold text-on-surface-variant uppercase tracking-wider px-1"
+                                for="email">Email Address</label>
+                            <input
+                                class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-primary/30 focus:bg-surface-container-lowest transition-all duration-200"
+                                id="email" name="email" placeholder="alex@stratospro.com" type="email" />
+                        </div>
+                        <!-- Password Field -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center px-1">
+                                <label
+                                    class="block text-xs font-headline font-bold text-on-surface-variant uppercase tracking-wider"
+                                    for="password">Password</label>
+                            </div>
+                            <div class="relative">
+                                <input
+                                    class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-primary/30 focus:bg-surface-container-lowest transition-all duration-200"
+                                    id="password" name="password" placeholder="••••••••" type="password" />
+                                <button
+                                    class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant/60 hover:text-primary transition-colors"
+                                    type="button">
+                                    <span class="material-symbols-outlined text-[20px]"
+                                        data-icon="visibility">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center px-1">
+                                <label
+                                    class="block text-xs font-headline font-bold text-on-surface-variant uppercase tracking-wider"
+                                    for="confirm_password">Confirm Password</label>
+                            </div>
+                            <div class="relative">
+                                <input
+                                    class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-primary/30 focus:bg-surface-container-lowest transition-all duration-200"
+                                    id="confirm_password" name="confirm_password" placeholder="••••••••"
+                                    type="password" />
+                                <button
+                                    class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant/60 hover:text-primary transition-colors"
+                                    type="button">
+                                    <span class="material-symbols-outlined text-[20px]"
+                                        data-icon="visibility">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Terms Checkbox -->
+                        <div class="flex items-start gap-3 py-2 px-1">
+                            <div class="flex items-center h-5">
+                                <input
+                                    class="w-5 h-5 rounded-lg border-outline-variant text-primary focus:ring-primary/20 bg-surface-container-low transition-all"
+                                    id="terms" type="checkbox" />
+                            </div>
+                            <label class="text-sm text-on-surface-variant leading-tight" for="terms">
+                                I agree to <a class="text-primary font-semibold hover:underline decoration-primary/30"
+                                    href="#">Terms and Conditions</a> and the <a
+                                    class="text-primary font-semibold hover:underline decoration-primary/30"
+                                    href="#">Privacy Policy</a>.
+                            </label>
+                        </div>
+                        <!-- Primary CTA -->
+                        <button
+                            class="w-full editorial-gradient text-white font-headline font-bold py-4 rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 text-lg"
+                            type="submit">
+                            Create Account
+                        </button>
+                    </form>
+                    <!-- Divider -->
+                    <div class="relative my-10">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-surface-variant/50"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="bg-surface-container-lowest px-4 text-on-surface-variant font-medium">Or
+                                continue with</span>
+                        </div>
+                    </div>
+                    <!-- Social Registration -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <button
+                            class="flex items-center justify-center gap-3 bg-surface-container-low hover:bg-surface-container-high text-on-surface font-semibold py-3.5 px-4 rounded-xl transition-all duration-200">
+                            <img alt="Google Logo" class="w-5 h-5"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKlOKrq0Us7tqCYnk1z5rq3bm1Dvngfly5Jdb0OP3_97yNXT3yWyTPHWBCDN9R0Qz9Mo9pJG-QqeCMbcvitJmAOwqihB0bId2q24h4tCzXgdCf9oZoPjv3fC6Hw5rM6DWizSCiKQHIdx34zrcrcXrILHAG-ff9oJez_15IT_fhn0GwI5SDq1C4CSGWTZ_OpF3n0U07mEitvMEpfVkKYQx_3PelOqBdckQXUW6Z_U8dqeXgwjEpWC29Wk21S-K2UiORId8Tm8Btwrw" />
+                            <span>Google</span>
+                        </button>
+                        <button
+                            class="flex items-center justify-center gap-3 bg-surface-container-low hover:bg-surface-container-high text-on-surface font-semibold py-3.5 px-4 rounded-xl transition-all duration-200">
+                            <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+                                <path
+                                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12">
+                                </path>
+                            </svg>
+                            <span>GitHub</span>
+                        </button>
+                    </div>
+                    <!-- Footer Link -->
+                    <footer class="mt-10 text-center">
+                        <p class="text-on-surface-variant font-medium">
+                            Already have an account?
+                            <a class="text-primary font-bold hover:underline ml-1" href="#">Sign In</a>
+                        </p>
+                    </footer>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Floating Decorative Elements -->
+    <div class="fixed top-20 right-20 w-64 h-64 bg-secondary-fixed/10 rounded-full blur-[120px] -z-10"></div>
+    <div class="fixed bottom-10 left-10 w-96 h-96 bg-primary-container/5 rounded-full blur-[140px] -z-10"></div>
+</body>
+
+</html>

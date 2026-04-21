@@ -10,7 +10,59 @@ export async function loginRequest(payload: LoginPayload): Promise<AuthResponse>
     });
 
     if (!response.ok) {
-        throw new Error('Login failed');
+        let errorMessage = 'Login failed';
+        try {
+            const errorData = await response.json();
+            if (errorData && errorData.message) {
+                errorMessage = Array.isArray(errorData.message) ? errorData.message[0] : errorData.message;
+            }
+        } catch (e) {
+            // ignore
+        }
+        throw new Error(errorMessage);
+    }
+
+    const raw = (await response.json()) as {
+        accessToken: string;
+        user: {
+            id: string;
+            email: string;
+            fullName: string;
+            avatar: string | null;
+            role: 'admin' | 'member';
+        };
+    };
+
+    return {
+        accessToken: raw.accessToken,
+        user: {
+            id: raw.user.id,
+            email: raw.user.email,
+            name: raw.user.fullName,
+            avatar: raw.user.avatar ?? '',
+            role: raw.user.role,
+        },
+    };
+}
+
+export async function registerRequest(payload: import('@/types').RegisterPayload): Promise<AuthResponse> {
+    const response = await fetch(`${API_BASE_URL}/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+        let errorMessage = 'Registration failed';
+        try {
+            const errorData = await response.json();
+            if (errorData && errorData.message) {
+                errorMessage = Array.isArray(errorData.message) ? errorData.message[0] : errorData.message;
+            }
+        } catch (e) {
+            // ignore
+        }
+        throw new Error(errorMessage);
     }
 
     const raw = (await response.json()) as {

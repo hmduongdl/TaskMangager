@@ -32,4 +32,8 @@ export class UpdateTaskDto {
     @IsOptional()
     @IsUUID()
     assigneeId?: string;
+
+    @IsOptional()
+    @IsString({ each: true })
+    tags?: string[];
 }

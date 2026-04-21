@@ -3,10 +3,6 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ScheduleModule } from '@nestjs/schedule';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './auth/auth.module';
-import { ContentsModule } from './contents/contents.module';
-import { Content, ContentCategory } from './contents/entities/content.entity';
-import { File, FileChunk, Folder } from './files/entities/file.entity';
-import { FilesModule } from './files/files.module';
 import { Notification, NotificationSetting } from './notifications/entities/notification.entity';
 import { NotificationsModule } from './notifications/notifications.module';
 import { Project } from './projects/entities/project.entity';
@@ -35,11 +31,6 @@ import { UsersModule } from './users/users.module';
                     Project,
                     Task,
                     TaskStatusLog,
-                    File,
-                    Folder,
-                    FileChunk,
-                    Content,
-                    ContentCategory,
                     Notification,
                     NotificationSetting,
                 ],
@@ -50,8 +41,6 @@ import { UsersModule } from './users/users.module';
         AuthModule,
         ProjectsModule,
         TasksModule,
-        FilesModule,
-        ContentsModule,
         NotificationsModule,
     ],
 })

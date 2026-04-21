@@ -1,7 +1,7 @@
 import { Controller, Get, Param, Patch, UseGuards } from '@nestjs/common';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
-import { AuthUser } from '../common/types/auth-user.type';
+import type { AuthUser } from '../common/types/auth-user.type';
 import { NotificationsService } from './notifications.service';
 
 @UseGuards(JwtAuthGuard)

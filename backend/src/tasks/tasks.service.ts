@@ -6,16 +6,16 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Between, Repository } from 'typeorm';
 import { AuthUser } from '../common/types/auth-user.type';
-import { NotificationsService } from '../notifications/notifications.service';
 import { NotificationType } from '../notifications/enums/notification.enum';
+import { NotificationsService } from '../notifications/notifications.service';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { QueryTaskDto } from './dto/query-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
 import { TaskStatusLog } from './entities/task-status-log.entity';
 import { Task } from './entities/task.entity';
 import { TaskPriority } from './enums/task-priority.enum';
-import { TaskStatus } from './enums/task-status.enum';
 import { validateTransition } from './enums/task-state-machine';
+import { TaskStatus } from './enums/task-status.enum';
 
 @Injectable()
 export class TasksService {
@@ -25,7 +25,7 @@ export class TasksService {
         @InjectRepository(TaskStatusLog)
         private readonly statusLogRepository: Repository<TaskStatusLog>,
         private readonly notificationsService: NotificationsService,
-    ) {}
+    ) { }
 
     async create(createTaskDto: CreateTaskDto, user: AuthUser) {
         const task = this.tasksRepository.create({
@@ -86,6 +86,16 @@ export class TasksService {
         }
         if (query.priority) {
             qb.andWhere('task.priority = :priority', { priority: query.priority });
+        }
+        if (query.startDate && query.endDate) {
+            qb.andWhere('task.dueDate BETWEEN :start AND :end', {
+                start: new Date(query.startDate),
+                end: new Date(query.endDate),
+            });
+        } else if (query.startDate) {
+            qb.andWhere('task.dueDate >= :start', { start: new Date(query.startDate) });
+        } else if (query.endDate) {
+            qb.andWhere('task.dueDate <= :end', { end: new Date(query.endDate) });
         }
 
         if (query.sortBy) {
@@ -177,8 +187,8 @@ export class TasksService {
             task.assigneeId && task.assigneeId !== user.sub
                 ? task.assigneeId
                 : task.creatorId && task.creatorId !== user.sub
-                ? task.creatorId
-                : null;
+                    ? task.creatorId
+                    : null;
 
         if (notifyUserId) {
             await this.notificationsService.create({

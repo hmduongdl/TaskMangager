@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Song Phuong Nexus | File Management</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#fffbff",
+                        "on-primary-fixed": "#06016b",
+                        "on-primary-container": "#9b9efe",
+                        "background": "#f8f9ff",
+                        "surface-variant": "#d5e3fc",
+                        "surface": "#f8f9ff",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#e1e0ff",
+                        "surface-dim": "#ccdbf3",
+                        "secondary-fixed-dim": "#ffb3ac",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#d5e3fc",
+                        "primary": "#161574",
+                        "error-container": "#ffdad6",
+                        "on-background": "#0d1c2e",
+                        "on-secondary-fixed-variant": "#930010",
+                        "outline-variant": "#c7c5d3",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#4c3e00",
+                        "secondary": "#b7131d",
+                        "tertiary": "#705d00",
+                        "tertiary-container": "#c9a900",
+                        "on-secondary-fixed": "#410003",
+                        "tertiary-fixed-dim": "#e8c41d",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "outline": "#777683",
+                        "secondary-fixed": "#ffdad6",
+                        "on-primary-fixed-variant": "#393c95",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "inverse-primary": "#c0c1ff",
+                        "on-tertiary-fixed": "#221b00",
+                        "surface-tint": "#5154af",
+                        "secondary-container": "#db3232",
+                        "on-surface-variant": "#464652",
+                        "inverse-surface": "#233144",
+                        "tertiary-fixed": "#ffe16e",
+                        "on-tertiary-fixed-variant": "#544600",
+                        "on-surface": "#0d1c2e",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#2e308a",
+                        "surface-container": "#e6eeff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        .brand-font {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-panel {
+            background: rgba(230, 238, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface overflow-hidden">
+    <!-- SideNavBar (Authority: JSON & Design System) -->
+    <aside
+        class="fixed left-0 top-0 h-screen w-64 bg-[#eff4ff] dark:bg-slate-900 flex flex-col h-full py-8 space-y-2 z-50">
+        <div class="px-6 mb-8">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dataset</span>
+                </div>
+                <div>
+                    <h1 class="font-['Manrope'] font-extrabold text-[#2E308A] dark:text-white tracking-tight text-lg">
+                        Song Phuong</h1>
+                    <p class="text-xs text-slate-500 font-medium tracking-wide">Management Suite</p>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-[#2E308A] py-3 px-6 hover:bg-[#dce9ff] dark:hover:bg-slate-800 transition-all duration-300 font-['Inter'] text-sm font-medium"
+                href="#">
+                <span class="material-symbols-outlined mr-4" data-icon="task_alt">task_alt</span> Tasks
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-[#2E308A] py-3 px-6 hover:bg-[#dce9ff] dark:hover:bg-slate-800 transition-all duration-300 font-['Inter'] text-sm font-medium"
+                href="#">
+                <span class="material-symbols-outlined mr-4" data-icon="account_tree">account_tree</span> Projects
+            </a>
+            <!-- ACTIVE TAB: Files -->
+            <a class="flex items-center bg-white dark:bg-slate-800 text-[#2E308A] dark:text-blue-300 font-bold rounded-l-none rounded-r-full py-3 px-6 shadow-sm font-['Inter'] text-sm font-medium active:translate-x-1 transition-transform"
+                href="#">
+                <span class="material-symbols-outlined mr-4" data-icon="folder"
+                    style="font-variation-settings: 'FILL' 1;">folder</span> Files
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-[#2E308A] py-3 px-6 hover:bg-[#dce9ff] dark:hover:bg-slate-800 transition-all duration-300 font-['Inter'] text-sm font-medium"
+                href="#">
+                <span class="material-symbols-outlined mr-4" data-icon="menu_book">menu_book</span> Wiki
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-[#2E308A] py-3 px-6 hover:bg-[#dce9ff] dark:hover:bg-slate-800 transition-all duration-300 font-['Inter'] text-sm font-medium"
+                href="#">
+                <span class="material-symbols-outlined mr-4" data-icon="calendar_month">calendar_month</span> Calendar
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-[#2E308A] py-3 px-6 hover:bg-[#dce9ff] dark:hover:bg-slate-800 transition-all duration-300 font-['Inter'] text-sm font-medium"
+                href="#">
+                <span class="material-symbols-outlined mr-4" data-icon="smart_toy">smart_toy</span> AI Assistant
+            </a>
+        </nav>
+        <div class="px-6 mt-auto space-y-4">
+            <button
+                class="w-full py-3 bg-gradient-to-r from-[#161574] to-[#2E308A] text-white rounded-xl font-semibold text-sm shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
+                Create Project
+            </button>
+            <div class="pt-4 border-t border-outline-variant/20 space-y-1">
+                <a class="flex items-center text-slate-500 py-2 text-sm hover:text-primary transition-colors" href="#">
+                    <span class="material-symbols-outlined mr-3 text-lg"
+                        data-icon="contact_support">contact_support</span> Support
+                </a>
+                <a class="flex items-center text-slate-500 py-2 text-sm hover:text-primary transition-colors" href="#">
+                    <span class="material-symbols-outlined mr-3 text-lg"
+                        data-icon="person_outline">person_outline</span> Account
+                </a>
+            </div>
+        </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="ml-64 min-h-screen flex flex-col">
+        <!-- TopAppBar (Authority: JSON & Design System) -->
+        <header
+            class="bg-[#f8f9ff] dark:bg-slate-950 flex justify-between items-center w-full h-16 px-8 max-w-[calc(100%)] sticky top-0 z-40">
+            <div class="flex items-center gap-8">
+                <div class="text-xl font-bold text-[#2E308A] dark:text-white tracking-widest font-['Manrope']">NEXUS
+                </div>
+                <div class="flex items-center gap-6">
+                    <a class="text-[#2E308A] dark:text-blue-300 font-bold font-['Manrope'] font-semibold tracking-tight"
+                        href="#">Management</a>
+                    <a class="text-slate-500 dark:text-slate-400 hover:text-[#2E308A] transition-colors font-['Manrope'] font-semibold tracking-tight"
+                        href="#">Analytics</a>
+                    <a class="text-slate-500 dark:text-slate-400 hover:text-[#2E308A] transition-colors font-['Manrope'] font-semibold tracking-tight"
+                        href="#">Cloud</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="relative flex items-center">
+                    <span class="material-symbols-outlined absolute left-3 text-slate-400">search</span>
+                    <input
+                        class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-sm w-64 focus:ring-2 focus:ring-primary/20"
+                        placeholder="Search files, tasks..." type="text" />
+                </div>
+                <div class="flex items-center gap-2">
+                    <button class="p-2 text-slate-500 hover:text-primary transition-colors"><span
+                            class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+                    <button class="p-2 text-slate-500 hover:text-primary transition-colors"><span
+                            class="material-symbols-outlined" data-icon="settings">settings</span></button>
+                    <button class="p-2 text-slate-500 hover:text-primary transition-colors"><span
+                            class="material-symbols-outlined" data-icon="help">help</span></button>
+                </div>
+                <div class="ml-4 flex items-center gap-3 border-l border-outline-variant/30 pl-4">
+                    <img alt="Executive Avatar" class="w-8 h-8 rounded-full bg-surface-container-high object-cover"
+                        data-alt="close-up portrait of a professional executive in a minimal studio setting with soft directional lighting"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC77q1FU0vtStKL7LhpL06RL4LSMoBDgz_aDucNb0yqOBc4nceoSm8lo3gWzjVQ26w9Nix037WlvNM-iSuePV84srDQ1fgQSjXcJ3N0z1qOAO2SL66kvlIq1VdWcFM8Q44U-lnulVz3Kn9F56Xsiha2nG8Xn1TGq5dFJH7-eX-I_9wcALSxeR2Z_VHWJbuWqr7cCgMZdx2ld8HCtE8jVT2iQ6gPD3Vo7AWfXRjtUK1SKSUBAyWPm5T8TiOwjrZMp192frsyuIWzvQ" />
+                </div>
+            </div>
+        </header>
+        <!-- Sovereign Interface Canvas -->
+        <div class="flex-1 p-8 grid grid-cols-12 gap-6 overflow-y-auto">
+            <!-- Left Panel: Folder Tree & Navigation -->
+            <div class="col-span-3 space-y-6">
+                <div class="bg-surface-container-low rounded-xl p-6 space-y-4">
+                    <h3 class="text-xs font-bold text-on-surface uppercase tracking-[0.1em] font-['Inter'] mb-6">File
+                        Explorer</h3>
+                    <div id="folder-tree" class="space-y-1">
+                        <div
+                            class="flex items-center gap-3 p-2 bg-surface-container-lowest rounded-lg text-primary font-semibold text-sm cursor-pointer">
+                            <span class="material-symbols-outlined text-lg"
+                                style="font-variation-settings: 'FILL' 1;">folder_open</span>
+                            <span>Project Assets</span>
+                        </div>
+                        <div class="pl-8 space-y-1 mt-1 border-l-2 border-surface-container">
+                            <div
+                                class="flex items-center gap-3 p-2 hover:bg-surface-container rounded-lg text-slate-600 text-sm cursor-pointer transition-colors">
+                                <span class="material-symbols-outlined text-lg">folder</span>
+                                <span>Design Specs</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-3 p-2 hover:bg-surface-container rounded-lg text-slate-600 text-sm cursor-pointer transition-colors">
+                                <span class="material-symbols-outlined text-lg">folder</span>
+                                <span>Financials</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-3 p-2 hover:bg-surface-container rounded-lg text-slate-600 text-sm cursor-pointer transition-colors">
+                                <span class="material-symbols-outlined text-lg">folder</span>
+                                <span>Brand Guide</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-4">
+                        <div
+                            class="flex items-center gap-3 p-2 hover:bg-surface-container rounded-lg text-slate-600 text-sm cursor-pointer transition-colors">
+                            <span class="material-symbols-outlined text-lg">share_reviews</span>
+                            <span>Shared with me</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-2 hover:bg-surface-container rounded-lg text-slate-600 text-sm cursor-pointer transition-colors">
+                            <span class="material-symbols-outlined text-lg">star</span>
+                            <span>Starred</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-2 hover:bg-surface-container rounded-lg text-slate-600 text-sm cursor-pointer transition-colors">
+                            <span class="material-symbols-outlined text-lg">delete</span>
+                            <span>Trash</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-surface-container-low rounded-xl p-6">
+                    <h3 class="text-xs font-bold text-on-surface uppercase tracking-[0.1em] font-['Inter'] mb-4">
+                        Metadata Tags</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-surface-container-lowest text-slate-600 text-xs rounded-full hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer border border-outline-variant/10">Internal</span>
+                        <span
+                            class="px-3 py-1 bg-surface-container-lowest text-slate-600 text-xs rounded-full hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer border border-outline-variant/10">Confidential</span>
+                        <span
+                            class="px-3 py-1 bg-surface-container-lowest text-slate-600 text-xs rounded-full hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer border border-outline-variant/10">Q4_Review</span>
+                        <span
+                            class="px-3 py-1 bg-surface-container-lowest text-slate-600 text-xs rounded-full hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer border border-outline-variant/10">Archive</span>
+                        <span
+                            class="px-3 py-1 bg-surface-container-lowest text-slate-600 text-xs rounded-full hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer border border-outline-variant/10">Signed</span>
+                    </div>
+                </div>
+                <div class="bg-primary p-6 rounded-xl relative overflow-hidden group cursor-pointer">
+                    <div class="relative z-10">
+                        <p class="text-blue-200 text-xs font-bold uppercase tracking-widest mb-1">Storage Usage</p>
+                        <h4 class="text-white text-xl font-bold mb-4">84% Full</h4>
+                        <div class="w-full bg-blue-900/40 h-1.5 rounded-full mb-4">
+                            <div class="bg-white h-full rounded-full w-[84%]"></div>
+                        </div>
+                        <button
+                            class="text-white text-xs font-bold flex items-center gap-2 group-hover:gap-3 transition-all">
+                            Upgrade Space <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                    </div>
+                    <div
+                        class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/5 rounded-full blur-2xl group-hover:bg-white/10 transition-colors">
+                    </div>
+                </div>
+            </div>
+            <!-- Main Content Area: File Grid/List -->
+            <div class="col-span-9 space-y-6">
+                <!-- Bento Header -->
+                <div class="flex items-end justify-between mb-2">
+                    <div>
+                        <h2 id="current-folder-title"
+                            class="text-3xl font-extrabold text-on-surface font-['Manrope'] tracking-tight">Project
+                            Assets</h2>
+                        <p id="file-count-label" class="text-slate-500 font-medium mt-1">Loading...</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button
+                            class="px-4 py-2 bg-surface-container-high text-on-surface font-semibold text-sm rounded-lg flex items-center gap-2 hover:bg-surface-container-highest transition-colors">
+                            <span class="material-symbols-outlined text-lg">filter_list</span> Filter
+                        </button>
+                        <button id="btn-upload"
+                            class="px-4 py-2 bg-primary text-white font-semibold text-sm rounded-lg flex items-center gap-2 shadow-lg shadow-primary/20">
+                            <span class="material-symbols-outlined text-lg">upload</span> Upload
+                        </button>
+                    </div>
+                </div>
+                <!-- Bento Grid Layout for Featured Files -->
+                <div class="grid grid-cols-3 gap-6">
+                    <!-- Featured AI Insight Card -->
+                    <div
+                        class="col-span-2 bg-surface-container-lowest p-6 rounded-2xl shadow-sm relative overflow-hidden flex flex-col justify-between h-48 border border-outline-variant/5">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span
+                                    class="px-3 py-1 bg-tertiary-container/20 text-on-tertiary-container text-[10px] font-bold uppercase tracking-wider rounded-full flex items-center gap-1 w-fit">
+                                    <span class="material-symbols-outlined text-[12px]"
+                                        style="font-variation-settings: 'FILL' 1;">auto_awesome</span> AI Insights
+                                </span>
+                                <h3 class="text-lg font-bold mt-3 text-primary">Storage Optimization Suggestion</h3>
+                                <p class="text-sm text-slate-500 mt-1 max-w-sm">We've identified 12GB of duplicate
+                                    project renderings from 2023 that can be safely archived.</p>
+                            </div>
+                            <div
+                                class="bg-surface-container w-12 h-12 rounded-xl flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined text-2xl">insights</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <button class="text-sm font-bold text-primary hover:underline">Review duplicates</button>
+                            <button class="text-sm font-bold text-slate-400 hover:text-slate-600">Dismiss</button>
+                        </div>
+                    </div>
+                    <!-- Mini Stats Card -->
+                    <div
+                        class="bg-surface-container-high p-6 rounded-2xl flex flex-col justify-center items-center text-center">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-2">cloud_done</span>
+                        <h4 class="text-2xl font-bold text-primary">Cloud Sync</h4>
+                        <p class="text-xs text-slate-600 font-medium">All systems operational</p>
+                        <div class="mt-4 px-4 py-1 bg-white/50 rounded-full text-[10px] font-bold text-primary">VERIFIED
+                        </div>
+                    </div>
+                </div>
+                <!-- File Management Table/List -->
+                <div
+                    class="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/5 overflow-hidden">
+                    <div
+                        class="grid grid-cols-12 px-6 py-4 border-b border-outline-variant/10 text-[10px] font-bold text-slate-400 uppercase tracking-widest bg-surface-container-low/30">
+                        <div class="col-span-5">Name</div>
+                        <div class="col-span-2">Modified</div>
+                        <div class="col-span-2">Size</div>
+                        <div class="col-span-2">Status</div>
+                        <div class="col-span-1 text-right">Action</div>
+                    </div>
+                    <div id="file-table-body">
+                        <div
+                            class="grid grid-cols-12 px-6 py-4 items-center hover:bg-surface-container-low/50 transition-colors cursor-pointer group">
+                            <div class="col-span-5 flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <span class="material-symbols-outlined">description</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-on-surface">Final_Quarterly_Strategy_2024.pdf
+                                    </h4>
+                                    <p class="text-xs text-slate-400">Song Phuong / Management</p>
+                                </div>
+                            </div>
+                            <div class="col-span-2 text-sm text-slate-500 font-medium">Oct 12, 2023</div>
+                            <div class="col-span-2 text-sm text-slate-500 font-medium">4.2 MB</div>
+                            <div class="col-span-2">
+                                <span
+                                    class="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded uppercase">Public</span>
+                            </div>
+                            <div class="col-span-1 text-right opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button class="p-1 hover:bg-surface-container rounded"><span
+                                        class="material-symbols-outlined text-slate-400">more_vert</span></button>
+                            </div>
+                        </div>
+                        <!-- Row 2 -->
+                        <div
+                            class="grid grid-cols-12 px-6 py-4 items-center hover:bg-surface-container-low/50 transition-colors cursor-pointer group border-t border-outline-variant/5">
+                            <div class="col-span-5 flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600">
+                                    <span class="material-symbols-outlined">image</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-on-surface">Executive_Summary_Visuals.zip</h4>
+                                    <p class="text-xs text-slate-400">Asset Pack / Design</p>
+                                </div>
+                            </div>
+                            <div class="col-span-2 text-sm text-slate-500 font-medium">Oct 11, 2023</div>
+                            <div class="col-span-2 text-sm text-slate-500 font-medium">124.8 MB</div>
+                            <div class="col-span-2">
+                                <span
+                                    class="px-2 py-0.5 bg-blue-100 text-blue-700 text-[10px] font-bold rounded uppercase">Team
+                                    Only</span>
+                            </div>
+                            <div class="col-span-1 text-right opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button class="p-1 hover:bg-surface-container rounded"><span
+                                        class="material-symbols-outlined text-slate-400">more_vert</span></button>
+                            </div>
+                        </div>
+                        <!-- Row 3 (Urgent/Overdue Status) -->
+                        <div
+                            class="grid grid-cols-12 px-6 py-4 items-center hover:bg-surface-container-low/50 transition-colors cursor-pointer group border-t border-outline-variant/5 bg-secondary/5">
+                            <div class="col-span-5 flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center text-secondary">
+                                    <span class="material-symbols-outlined">lock</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-on-surface">Confidential_Client_Contracts.pdf
+                                    </h4>
+                                    <p class="text-xs text-slate-400">Legal / Highly Sensitive</p>
+                                </div>
+                            </div>
+                            <div class="col-span-2 text-sm text-slate-500 font-medium">Oct 09, 2023</div>
+                            <div class="col-span-2 text-sm text-slate-500 font-medium">1.2 MB</div>
+                            <div class="col-span-2">
+                                <span
+                                    class="px-2 py-0.5 bg-secondary text-white text-[10px] font-bold rounded uppercase">Action
+                                    Required</span>
+                            </div>
+                            <div class="col-span-1 text-right opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button class="p-1 hover:bg-surface-container rounded"><span
+                                        class="material-symbols-outlined text-slate-400">more_vert</span></button>
+                            </div>
+                        </div>
+                        <!-- Row 4 -->
+                        <div
+                            class="grid grid-cols-12 px-6 py-4 items-center hover:bg-surface-container-low/50 transition-colors cursor-pointer group border-t border-outline-variant/5">
+                            <div class="col-span-5 flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center text-purple-600">
+                                    <span class="material-symbols-outlined">table_chart</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-on-surface">Revenue_Projection_v4_FINAL.xlsx
+                                    </h4>
+                                    <p class="text-xs text-slate-400">Finance / Projections</p>
+                                </div>
+                            </div>
+                            <div class="col-span-2 text-sm text-slate-500 font-medium">Oct 08, 2023</div>
+                            <div class="col-span-2 text-sm text-slate-500 font-medium">856 KB</div>
+                            <div class="col-span-2">
+                                <span
+                                    class="px-2 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded uppercase">Draft</span>
+                            </div>
+                            <div class="col-span-1 text-right opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button class="p-1 hover:bg-surface-container rounded"><span
+                                        class="material-symbols-outlined text-slate-400">more_vert</span></button>
+                            </div>
+                        </div>
+                    </div><!-- end #file-table-body -->
+                </div>
+                <!-- Visual File Preview Section (Editorial Asymmetry) -->
+                <div class="grid grid-cols-4 gap-6 pt-4">
+                    <div
+                        class="col-span-1 relative group rounded-2xl overflow-hidden aspect-[4/5] bg-surface-container-high cursor-pointer">
+                        <img alt="Preview 1"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            data-alt="minimalist architectural photograph of a modern concrete building with clean lines and sharp shadows under a clear blue sky"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYe3gmN6gyKKc6SPFq91mK6gw3lrVi6r8qbJ4Lx-qhbN2fTHbtSsfO3aWNu_d_Y86tajTFvtNTx4itkmSsgP6ZYnRnm8OX7iESMj_qL_ao5EtZcpdVZICZFekriYiswaTPpeVxcX7VPZusy8EDfFbx1FpyRUmPoj2xUa91gS8hUHZp_YTsQ5tJL4X82dMORF6WGoQgntrgbBUKJkVdUhlkjRQ8aC927RxTdDIAHxh418Wpb9tT6Xpk96OEZjtZSIJoZ02DuKsicKQ" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-4">
+                            <p class="text-white text-xs font-bold uppercase tracking-widest mb-1">Brand Visuals</p>
+                            <h5 class="text-white text-sm font-semibold">Hero_Banner_Main.jpg</h5>
+                        </div>
+                    </div>
+                    <div
+                        class="col-span-1 relative group rounded-2xl overflow-hidden aspect-[4/5] bg-surface-container-high cursor-pointer">
+                        <img alt="Preview 2"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            data-alt="high-quality interior design shot of a minimalist home office with natural light wooden textures and large windows"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZOxknfZl3hoTlYJuP0CElw0nfyP8rYPZRhFNJy-IzPbCGgtW03Mn7cRmHTPnV2rIh-8R63z3aeL_lCuljnK_zVoiUzn-i6I3_bH082Wht4WUvNA4nrmvc9_4vj5J0tTVrU1xGWcNrAZe1bYdhjMLUMR_ea2baYHt4hISFT4kp8NIvuJVFMad-MObe9OIwS7gAVSXyfWOGOQurnZv9TJ6sNEHL3n9fbrILj-Qa9qGV653JLN5JqZ35dpuQn2u_IshhZiYmZgwF8qY" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-4">
+                            <p class="text-white text-xs font-bold uppercase tracking-widest mb-1">Marketing Assets</p>
+                            <h5 class="text-white text-sm font-semibold">Campaign_Lookbook.pdf</h5>
+                        </div>
+                    </div>
+                    <div
+                        class="col-span-2 relative group rounded-2xl overflow-hidden aspect-[8/5] bg-surface-container-high cursor-pointer">
+                        <img alt="Preview 3"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            data-alt="aerial drone shot of a modern city skyline at dusk with glowing city lights and a deep purple sky"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbfwujKlrXLlfXzhM4tRfHoJk8xF1SWDzoXBfrtROrwDsb8L0HDwCeaGIAUETAIfgm4vmgQJzoW4vcmW8SSGyavzE8GYWPQ7dPCP8M34M7iZM2zW9u9QRI0FIlRuCYY8TgOLJS7PMlMm5lel8I87QHii-kjnd2pFqCw1HxDDf9SifvgbjuOkuaOMLH1KrXhDjUrpB0xIjhGGqQzrycTB2C_aGCcbO2_tOwScoGVl5KPr90CWskbavxV5yrXvoBHize1Yd4SfYSlEQ" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-6">
+                            <p class="text-white text-xs font-bold uppercase tracking-widest mb-1">Corporate
+                                Presentation</p>
+                            <h5 class="text-white text-xl font-bold">Song_Phuong_Overview_2024.pptx</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Contextual Command Palette (Floating AI) -->
+    <div class="fixed bottom-8 right-8 z-50">
+        <button
+            class="bg-primary text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl shadow-primary/40 hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+        </button>
+    </div>
+
+    <!-- Upload Progress Modal -->
+    <div id="upload-modal" class="hidden fixed inset-0 bg-black/40 z-[100] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-4">
+            <h2 class="font-bold text-lg text-primary font-['Manrope']">Upload File</h2>
+            <div id="upload-file-info" class="text-sm text-slate-600"></div>
+            <div class="space-y-2">
+                <div class="flex justify-between text-xs text-slate-500">
+                    <span>Progress</span><span id="upload-pct">0%</span>
+                </div>
+                <div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+                    <div id="upload-bar" class="h-full bg-primary rounded-full transition-all" style="width:0%"></div>
+                </div>
+            </div>
+            <div id="upload-status" class="text-xs text-slate-400"></div>
+            <div class="flex gap-2">
+                <button onclick="closeUploadModal()"
+                    class="flex-1 border border-outline-variant py-2 rounded-lg text-sm font-medium">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share URL Modal -->
+    <div id="share-modal" class="hidden fixed inset-0 bg-black/40 z-[100] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-4">
+            <h2 class="font-bold text-lg text-primary font-['Manrope']">Share File</h2>
+            <p class="text-sm text-slate-600">Copy the signed URL below. It expires in 24 hours.</p>
+            <div class="flex gap-2">
+                <input id="share-url-input" type="text" readonly
+                    class="flex-1 border border-outline-variant rounded-lg px-3 py-2 text-xs bg-surface-container-low" />
+                <button onclick="copyShareUrl()"
+                    class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold">Copy</button>
+            </div>
+            <button onclick="closeShareModal()"
+                class="w-full border border-outline-variant py-2 rounded-lg text-sm font-medium">Close</button>
+        </div>
+    </div>
+
+    <!-- Hidden file input -->
+    <input type="file" id="file-input" class="hidden" />
+
+    <script>
+        const API_BASE = 'http://localhost:3000/api';
+        const token = localStorage.getItem('auth_token');
+        if (!token) window.location.href = 'login.html';
+
+        let currentFolderId = null;
+        const CHUNK_SIZE = 2 * 1024 * 1024; // 2MB
+
+        async function api(method, path, body) {
+            const res = await fetch(API_BASE + path, {
+                method,
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    ...(body ? { 'Content-Type': 'application/json' } : {})
+                },
+                body: body ? JSON.stringify(body) : undefined
+            });
+            if (res.status === 401) { localStorage.clear(); window.location.href = 'login.html'; }
+            if (!res.ok) { const err = await res.json().catch(() => ({})); throw new Error(err.message || 'API Error'); }
+            return res.json();
+        }
+
+        function escapeHtml(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function formatBytes(bytes) {
+            if (!bytes) return '—';
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / 1048576).toFixed(1) + ' MB';
+        }
+
+        function formatDate(d) {
+            if (!d) return '—';
+            return new Date(d).toLocaleDateString('vi-VN');
+        }
+
+        const accessLevelBadge = {
+            private: '<span class="px-2 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded uppercase">Private</span>',
+            department: '<span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-[10px] font-bold rounded uppercase">Team Only</span>',
+            company: '<span class="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded uppercase">Company</span>',
+            public: '<span class="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded uppercase">Public</span>',
+        };
+
+        const fileIcon = {
+            document: 'description', image: 'image', design: 'design_services',
+            archive: 'folder_zip', video: 'video_file', other: 'insert_drive_file'
+        };
+
+        function buildFileRow(file) {
+            const icon = fileIcon[file.type] || 'insert_drive_file';
+            const badge = accessLevelBadge[file.accessLevel] || '';
+            return `
+                <div class="grid grid-cols-12 px-6 py-4 items-center hover:bg-surface-container-low/50 transition-colors cursor-pointer group border-t border-outline-variant/5">
+                    <div class="col-span-5 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                            <span class="material-symbols-outlined">${icon}</span>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-semibold text-on-surface">${escapeHtml(file.originalName)}</h4>
+                            <p class="text-xs text-slate-400">${escapeHtml(file.owner?.fullName || file.owner?.email || '')}</p>
+                        </div>
+                    </div>
+                    <div class="col-span-2 text-sm text-slate-500 font-medium">${formatDate(file.updatedAt)}</div>
+                    <div class="col-span-2 text-sm text-slate-500 font-medium">${formatBytes(file.size)}</div>
+                    <div class="col-span-2">${badge}</div>
+                    <div class="col-span-1 text-right opacity-0 group-hover:opacity-100 transition-opacity flex gap-1 justify-end">
+                        <button onclick="shareFile('${file.id}')" class="p-1 hover:bg-surface-container rounded" title="Share">
+                            <span class="material-symbols-outlined text-slate-400 text-sm">share</span>
+                        </button>
+                        <button onclick="downloadFile('${file.id}', '${escapeHtml(file.originalName)}')" class="p-1 hover:bg-surface-container rounded" title="Download">
+                            <span class="material-symbols-outlined text-slate-400 text-sm">download</span>
+                        </button>
+                    </div>
+                </div>`;
+        }
+
+        function buildFolderItem(folder, isActive = false) {
+            const activeCls = isActive ? 'bg-surface-container-lowest text-primary font-semibold' : 'text-slate-600 hover:bg-surface-container';
+            return `
+                <div class="flex items-center gap-3 p-2 rounded-lg text-sm cursor-pointer transition-colors ${activeCls}"
+                     onclick="navigateFolder('${folder.id}', '${escapeHtml(folder.name)}')">
+                    <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' ${isActive ? '1' : '0'}">folder${isActive ? '_open' : ''}</span>
+                    <span>${escapeHtml(folder.name)}</span>
+                </div>`;
+        }
+
+        // ── Load folder tree ──────────────────────────
+        async function loadFolderTree() {
+            try {
+                const folders = await api('GET', '/files/folders/tree');
+                const tree = document.getElementById('folder-tree');
+                if (!folders.length) {
+                    tree.innerHTML = '<p class="text-xs text-slate-400 px-2">No folders yet</p>';
+                    return;
+                }
+                tree.innerHTML = folders.map(f => buildFolderItem(f, f.id === currentFolderId) +
+                    (f.children?.length ? `<div class="pl-6 border-l-2 border-surface-container space-y-1 mt-1">${f.children.map(c => buildFolderItem(c, c.id === currentFolderId)).join('')}</div>` : '')
+                ).join('');
+            } catch { }
+        }
+
+        function navigateFolder(id, name) {
+            currentFolderId = id;
+            document.getElementById('current-folder-title').textContent = name;
+            loadFiles();
+            loadFolderTree();
+        }
+
+        // ── Load files ────────────────────────────────
+        async function loadFiles() {
+            const tbody = document.getElementById('file-table-body');
+            tbody.innerHTML = '<div class="px-6 py-8 text-center text-sm text-slate-400">Loading files...</div>';
+            try {
+                const params = currentFolderId ? `?folderId=${currentFolderId}` : '';
+                const data = await api('GET', `/files${params}`);
+                const files = data.items || [];
+                document.getElementById('file-count-label').textContent = `${data.total || files.length} files • Click a folder to filter`;
+                tbody.innerHTML = files.length
+                    ? files.map(buildFileRow).join('')
+                    : '<div class="px-6 py-8 text-center text-sm text-slate-400">No files in this folder</div>';
+            } catch (e) {
+                tbody.innerHTML = `<div class="px-6 py-8 text-center text-sm text-red-400">Failed to load files: ${escapeHtml(e.message)}</div>`;
+            }
+        }
+
+        // ── Download ──────────────────────────────────
+        async function downloadFile(id, name) {
+            const a = document.createElement('a');
+            a.href = `${API_BASE}/files/download/${id}`;
+            a.setAttribute('download', name);
+            a.setAttribute('headers', `Bearer ${token}`); // Won't work for simple <a> - use fetch
+            // Use fetch to handle auth
+            try {
+                const res = await fetch(`${API_BASE}/files/download/${id}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const blob = await res.blob();
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = name;
+                link.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            } catch (e) { alert('Download failed: ' + e.message); }
+        }
+
+        // ── Share ─────────────────────────────────────
+        async function shareFile(id) {
+            try {
+                const data = await api('POST', `/files/${id}/share`, { expiresIn: 86400, accessType: 'download' });
+                document.getElementById('share-url-input').value = data.url || data.signedUrl || '';
+                document.getElementById('share-modal').classList.remove('hidden');
+            } catch (e) { alert('Failed to generate share link: ' + e.message); }
+        }
+
+        function closeShareModal() { document.getElementById('share-modal').classList.add('hidden'); }
+        function copyShareUrl() {
+            const input = document.getElementById('share-url-input');
+            navigator.clipboard.writeText(input.value).then(() => alert('URL copied!')).catch(() => {
+                input.select(); document.execCommand('copy');
+            });
+        }
+
+        // ── Chunked Upload ────────────────────────────
+        function closeUploadModal() { document.getElementById('upload-modal').classList.add('hidden'); }
+
+        async function uploadFile(file) {
+            const modal = document.getElementById('upload-modal');
+            const bar = document.getElementById('upload-bar');
+            const pct = document.getElementById('upload-pct');
+            const status = document.getElementById('upload-status');
+            const info = document.getElementById('upload-file-info');
+
+            info.textContent = `${file.name} (${formatBytes(file.size)})`;
+            modal.classList.remove('hidden');
+            bar.style.width = '0%';
+            pct.textContent = '0%';
+            status.textContent = 'Initializing...';
+
+            const chunkCount = Math.ceil(file.size / CHUNK_SIZE);
+            let session;
+            try {
+                session = await api('POST', '/files/upload/init', {
+                    originalName: file.name,
+                    totalSize: file.size,
+                    chunkCount,
+                    folderId: currentFolderId || undefined
+                });
+            } catch (e) {
+                status.textContent = 'Init failed: ' + e.message;
+                return;
+            }
+
+            // Upload chunks
+            for (let i = 0; i < chunkCount; i++) {
+                const start = i * CHUNK_SIZE;
+                const end = Math.min(start + CHUNK_SIZE, file.size);
+                const chunk = file.slice(start, end);
+
+                const form = new FormData();
+                form.append('chunk', chunk);
+                form.append('uploadSessionId', session.uploadSessionId);
+                form.append('chunkIndex', String(i));
+
+                try {
+                    const res = await fetch(`${API_BASE}/files/upload/chunk`, {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${token}` },
+                        body: form
+                    });
+                    if (!res.ok) throw new Error('Chunk upload failed');
+                    const prog = Math.round(((i + 1) / chunkCount) * 90);
+                    bar.style.width = prog + '%';
+                    pct.textContent = prog + '%';
+                    status.textContent = `Uploading chunk ${i + 1} of ${chunkCount}...`;
+                } catch (e) {
+                    status.textContent = 'Upload error: ' + e.message;
+                    return;
+                }
+            }
+
+            // Complete
+            status.textContent = 'Merging chunks...';
+            try {
+                await api('POST', '/files/upload/complete', { uploadSessionId: session.uploadSessionId });
+                bar.style.width = '100%';
+                pct.textContent = '100%';
+                status.textContent = 'Upload complete!';
+                setTimeout(() => {
+                    closeUploadModal();
+                    loadFiles();
+                }, 1500);
+            } catch (e) {
+                status.textContent = 'Finalize failed: ' + e.message;
+            }
+        }
+
+        // ── Init ──────────────────────────────────────
+        document.addEventListener('DOMContentLoaded', () => {
+            loadFolderTree();
+            loadFiles();
+
+            const fileInput = document.getElementById('file-input');
+            document.getElementById('btn-upload').addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) uploadFile(file);
+                fileInput.value = '';
+            });
+        });
+    </script>
+</body>
+
+</html>

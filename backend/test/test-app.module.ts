@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
+import { TypeOrmModule, TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { randomUUID } from 'crypto';
 import { newDb } from 'pg-mem';
 import { DataSource, DataSourceOptions } from 'typeorm';
@@ -14,7 +14,7 @@ import { UsersModule } from '../src/users/users.module';
 @Module({
     imports: [
         TypeOrmModule.forRootAsync({
-            useFactory: (): DataSourceOptions => ({
+            useFactory: (): TypeOrmModuleOptions => ({
                 autoLoadEntities: true,
                 type: 'postgres',
                 entities: [User, Project, Task],

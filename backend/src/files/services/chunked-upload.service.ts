@@ -4,8 +4,8 @@ import * as crypto from 'crypto';
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import { Repository } from 'typeorm';
-import { File, FileChunk } from '../entities/file.entity';
-import { FileStatus } from '../enums/file.enum';
+import { File as FileEntity, FileChunk } from '../entities/file.entity';
+import { FileStatus, FileType } from '../enums/file.enum';
 
 @Injectable()
 export class ChunkedUploadService {
@@ -13,8 +13,8 @@ export class ChunkedUploadService {
     private readonly chunkDir = path.join(this.uploadDir, 'chunks');
 
     constructor(
-        @InjectRepository(File)
-        private readonly fileRepository: Repository<File>,
+        @InjectRepository(FileEntity)
+        private readonly fileRepository: Repository<FileEntity>,
         @InjectRepository(FileChunk)
         private readonly chunkRepository: Repository<FileChunk>,
     ) {
@@ -50,10 +50,10 @@ export class ChunkedUploadService {
             ownerId: userId,
             folderId,
             mimeType: this.getMimeType(originalName),
-            type: this.getFileType(originalName),
+            type: this.getFileType(originalName) as unknown as FileType,
         });
 
-        const savedFile = await this.fileRepository.save(file);
+        const savedFile = (await this.fileRepository.save(file)) as unknown as FileEntity;
 
         // Tạo chunk records
         const chunks = Array.from({ length: chunkCount }, (_, index) =>
@@ -125,7 +125,7 @@ export class ChunkedUploadService {
     /**
      * Ghép các chunks thành file hoàn chỉnh
      */
-    private async mergeChunks(uploadSessionId: string): Promise<void> {
+    async mergeChunks(uploadSessionId: string): Promise<void> {
         const file = await this.fileRepository.findOne({
             where: { uploadSessionId },
         });
@@ -136,6 +136,7 @@ export class ChunkedUploadService {
         });
 
         // Tạo file output stream
+        if (!file) throw new BadRequestException('File not found');
         const finalFilePath = file.filePath;
         const writeStream = await fs.open(finalFilePath, 'w');
 
@@ -150,6 +151,7 @@ export class ChunkedUploadService {
             }
 
             // Cập nhật trạng thái file
+            if (!file) throw new BadRequestException('File not found');
             file.status = FileStatus.READY;
             await this.fileRepository.save(file);
 

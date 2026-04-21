@@ -92,7 +92,7 @@ export class TaskSchedulerService {
     /**
      * Gửi báo cáo tổng hợp hàng tuần
      */
-    @Cron(CronExpression.EVERY_MONDAY_AT_8AM)
+    @Cron('0 8 * * 1')
     async sendWeeklyReport() {
         const startOfWeek = new Date();
         startOfWeek.setDate(startOfWeek.getDate() - 7);
@@ -159,7 +159,7 @@ export class TaskSchedulerService {
         }
     }
 
-    private async getManagerUsers() {
+    private async getManagerUsers(): Promise<{ id: string }[]> {
         // This should be implemented to get users with manager role
         // For now, returning empty array
         return [];

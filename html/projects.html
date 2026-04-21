@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Song Phuong Nexus - Management Suite</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#fffbff",
+                        "on-primary-fixed": "#06016b",
+                        "on-primary-container": "#9b9efe",
+                        "background": "#f8f9ff",
+                        "surface-variant": "#d5e3fc",
+                        "surface": "#f8f9ff",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#e1e0ff",
+                        "surface-dim": "#ccdbf3",
+                        "secondary-fixed-dim": "#ffb3ac",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#d5e3fc",
+                        "primary": "#161574",
+                        "error-container": "#ffdad6",
+                        "on-background": "#0d1c2e",
+                        "on-secondary-fixed-variant": "#930010",
+                        "outline-variant": "#c7c5d3",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#4c3e00",
+                        "secondary": "#b7131d",
+                        "tertiary": "#705d00",
+                        "tertiary-container": "#c9a900",
+                        "on-secondary-fixed": "#410003",
+                        "tertiary-fixed-dim": "#e8c41d",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "outline": "#777683",
+                        "secondary-fixed": "#ffdad6",
+                        "on-primary-fixed-variant": "#393c95",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "inverse-primary": "#c0c1ff",
+                        "on-tertiary-fixed": "#221b00",
+                        "surface-tint": "#5154af",
+                        "secondary-container": "#db3232",
+                        "on-surface-variant": "#464652",
+                        "inverse-surface": "#233144",
+                        "tertiary-fixed": "#ffe16e",
+                        "on-tertiary-fixed-variant": "#544600",
+                        "on-surface": "#0d1c2e",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#2e308a",
+                        "surface-container": "#e6eeff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9ff;
+            color: #0d1c2e;
+        }
+
+        .font-headline {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-panel {
+            background: rgba(230, 238, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface">
+    <!-- SideNavBar -->
+    <aside
+        class="fixed left-0 top-0 h-screen w-64 bg-[#eff4ff] dark:bg-slate-900 flex flex-col h-full py-8 space-y-2 font-['Inter'] text-sm font-medium">
+        <div class="px-6 mb-8 flex items-center space-x-3">
+            <div
+                class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-lg overflow-hidden">
+                <img alt="Song Phuong Logo"
+                    data-alt="minimalist geometric logo for a professional management suite with sharp blue tones"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6kqnU-VyiuUxASCfZL8WPQZHcClOUy4KmEwtjy4DpRlaY12Md9w5KlhO_h3sPxeC3mS93MelcN6dFqcJOB6ZzBHqtTSH_eKhukwwMmUU0D5I8Uwc8a4P2sgVWF517WDwwg2v68y6OiLzl-ulrjKP9UARheDF4NVDR_K3f528j7ZoKPUjEfV0_rOVPSUK61LqAfs8RFlcbVHAquMizJoBaAbc0uIesOz_zHa0c5zT5r1pR2ZHv-ZcMn1Jb3Mlf1L5ymsveYT2jsUs" />
+            </div>
+            <div>
+                <h1
+                    class="font-['Manrope'] font-extrabold text-[#2E308A] dark:text-white tracking-tight text-lg leading-tight">
+                    Song Phuong</h1>
+                <p class="text-slate-500 text-[10px] uppercase tracking-widest">Management Suite</p>
+            </div>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <!-- Tasks -->
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-[#2E308A] py-3 px-6 hover:bg-[#dce9ff] dark:hover:bg-slate-800 transition-all duration-300"
+                href="index.html">
+                <span class="material-symbols-outlined mr-3" data-icon="task_alt">task_alt</span>
+                Tasks
+            </a>
+            <!-- Projects (Active) -->
+            <a class="flex items-center bg-white dark:bg-slate-800 text-[#2E308A] dark:text-blue-300 font-bold rounded-l-none rounded-r-full py-3 px-6 shadow-sm active:translate-x-1 transition-transform"
+                href="#">
+                <span class="material-symbols-outlined mr-3" data-icon="account_tree"
+                    style="font-variation-settings: 'FILL' 1;">account_tree</span>
+                Projects
+            </a>
+            <!-- Files -->
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-[#2E308A] py-3 px-6 hover:bg-[#dce9ff] dark:hover:bg-slate-800 transition-all duration-300"
+                href="files.html">
+                <span class="material-symbols-outlined mr-3" data-icon="folder">folder</span>
+                Files
+            </a>
+            <!-- Wiki -->
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-[#2E308A] py-3 px-6 hover:bg-[#dce9ff] dark:hover:bg-slate-800 transition-all duration-300"
+                href="#">
+                <span class="material-symbols-outlined mr-3" data-icon="menu_book">menu_book</span>
+                Wiki
+            </a>
+            <!-- Calendar -->
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-[#2E308A] py-3 px-6 hover:bg-[#dce9ff] dark:hover:bg-slate-800 transition-all duration-300"
+                href="calendar.html">
+                <span class="material-symbols-outlined mr-3" data-icon="calendar_month">calendar_month</span>
+                Calendar
+            </a>
+            <!-- AI Assistant -->
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-[#2E308A] py-3 px-6 hover:bg-[#dce9ff] dark:hover:bg-slate-800 transition-all duration-300"
+                href="#">
+                <span class="material-symbols-outlined mr-3 text-tertiary" data-icon="smart_toy">smart_toy</span>
+                AI Assistant
+            </a>
+        </nav>
+        <div class="px-6 mb-6">
+            <button
+                class="w-full py-3 bg-gradient-to-r from-primary to-primary-container text-white rounded-xl font-bold shadow-md hover:shadow-xl transition-all">
+                Create Project
+            </button>
+        </div>
+        <div class="pt-4 border-t border-outline-variant/10">
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-[#2E308A] py-3 px-6 hover:bg-[#dce9ff] dark:hover:bg-slate-800 transition-all duration-300"
+                href="#">
+                <span class="material-symbols-outlined mr-3" data-icon="contact_support">contact_support</span>
+                Support
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-[#2E308A] py-3 px-6 hover:bg-[#dce9ff] dark:hover:bg-slate-800 transition-all duration-300"
+                href="#">
+                <span class="material-symbols-outlined mr-3" data-icon="person_outline">person_outline</span>
+                Account
+            </a>
+        </div>
+    </aside>
+    <!-- Main Canvas -->
+    <main class="ml-64 min-h-screen">
+        <!-- TopAppBar -->
+        <header
+            class="sticky top-0 h-16 bg-[#f8f9ff] dark:bg-slate-950 flex justify-between items-center w-full px-8 z-40">
+            <div class="flex items-center">
+                <h2 class="font-['Manrope'] font-semibold tracking-tight text-[#2E308A] dark:text-blue-400 text-lg">
+                    Project Dashboard</h2>
+            </div>
+            <div class="flex items-center space-x-6">
+                <!-- Search Bar -->
+                <div class="relative w-64 group">
+                    <span
+                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+                    <input
+                        class="w-full bg-surface-container-low border-none rounded-xl pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/20 transition-all outline-none"
+                        placeholder="Search resources..." type="text" />
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="material-symbols-outlined text-slate-500 hover:text-[#2E308A] transition-colors"
+                        data-icon="notifications">notifications</button>
+                    <button class="material-symbols-outlined text-slate-500 hover:text-[#2E308A] transition-colors"
+                        data-icon="settings">settings</button>
+                    <button class="material-symbols-outlined text-slate-500 hover:text-[#2E308A] transition-colors"
+                        data-icon="help">help</button>
+                    <div
+                        class="h-8 w-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant/30">
+                        <img alt="Executive Avatar"
+                            data-alt="professional corporate headshot of an executive with a focused expression and neutral office background"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdaQEk2yKO_D_XorWF0ifyO5esLKqJrNCdUeQlviIg8F-_dlGPGuOcKx-0NDKJvUIaaFTciXL9nOBaD3v3NEfHoHvtKbnwqn1I5TSrQGKp8s-n_lH7Biv6PIGXhtpjq88Xc2O6Qz5xjd-zXp8f_fx1HRHY-pKhSDvs_wigymVyOufotOOWo1qZROiBts6ICN9pxS7v2QBuuYZCxA7q8ycNiDl1eT3Ha_GDbteKcC_EoVZ4PInQER447JlLBZwNiqPHApmzeW3fG3g" />
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Dashboard Content -->
+        <div class="p-8 max-w-7xl mx-auto space-y-8">
+            <!-- Greeting & Editorial Header -->
+            <section class="flex justify-between items-end">
+                <div class="space-y-1">
+                    <p class="text-primary font-bold text-sm tracking-widest uppercase">Overview</p>
+                    <h2 class="font-headline text-4xl font-extrabold text-on-surface tracking-tight">Active Projects
+                        Strategy</h2>
+                </div>
+                <div class="flex items-center space-x-2 text-on-surface-variant font-medium">
+                    <span class="material-symbols-outlined text-primary" data-icon="event">event</span>
+                    <span class="body-md">October 24, 2023</span>
+                </div>
+            </section>
+            <!-- Top Row: Team Performance (Bento Style) -->
+            <section class="grid grid-cols-12 gap-6">
+                <!-- Main Performance Visual -->
+                <div
+                    class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-8 rounded-full shadow-sm relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -mr-20 -mt-20 blur-3xl">
+                    </div>
+                    <div class="flex justify-between items-start mb-12">
+                        <div>
+                            <h3 class="font-headline text-2xl font-bold">Team Velocity</h3>
+                            <p class="text-on-surface-variant text-sm">Sprint performance across 12 departments</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-4xl font-headline font-black text-primary">84%</span>
+                            <p class="text-xs font-label font-bold text-on-surface-variant/60 tracking-wider">AGGREGATE
+                                SCORE</p>
+                        </div>
+                    </div>
+                    <div class="flex items-end justify-between h-32 space-x-2">
+                        <!-- Custom Chart Bars (Non-standard) -->
+                        <div
+                            class="flex-1 bg-surface-container-low rounded-t-xl h-1/2 relative group hover:bg-primary/20 transition-all">
+                            <div
+                                class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-primary text-white text-[10px] px-2 py-1 rounded hidden group-hover:block whitespace-nowrap">
+                                Week 1: 45</div>
+                        </div>
+                        <div
+                            class="flex-1 bg-surface-container-low rounded-t-xl h-2/3 relative group hover:bg-primary/20 transition-all">
+                        </div>
+                        <div class="flex-1 bg-primary rounded-t-xl h-[90%] relative group transition-all"></div>
+                        <div
+                            class="flex-1 bg-surface-container-low rounded-t-xl h-3/4 relative group hover:bg-primary/20 transition-all">
+                        </div>
+                        <div
+                            class="flex-1 bg-surface-container-low rounded-t-xl h-1/2 relative group hover:bg-primary/20 transition-all">
+                        </div>
+                        <div
+                            class="flex-1 bg-surface-container-low rounded-t-xl h-4/5 relative group hover:bg-primary/20 transition-all">
+                        </div>
+                        <div
+                            class="flex-1 bg-surface-container-low rounded-t-xl h-2/3 relative group hover:bg-primary/20 transition-all">
+                        </div>
+                    </div>
+                </div>
+                <!-- Secondary Metric Cards -->
+                <div class="col-span-12 lg:col-span-4 flex flex-col gap-6" id="metric-cards">
+                    <div class="bg-surface-container-high p-6 rounded-full flex-1 flex flex-col justify-center">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="material-symbols-outlined p-2 bg-white rounded-lg text-primary"
+                                data-icon="trending_up">trending_up</span>
+                            <span class="text-xs font-bold text-primary bg-white px-2 py-1 rounded-full">+12.5%</span>
+                        </div>
+                        <p class="text-sm font-label font-bold text-on-surface-variant/60 tracking-wider">PROJECT OUTPUT
+                        </p>
+                        <h4 class="font-headline text-3xl font-black">2,481</h4>
+                    </div>
+                    <div class="bg-surface-container-low p-6 rounded-full flex-1 flex flex-col justify-center">
+                        <div class="flex items-center justify-between mb-4">
+                            <span
+                                class="material-symbols-outlined p-2 bg-surface-container-highest rounded-lg text-secondary"
+                                data-icon="bolt">bolt</span>
+                        </div>
+                        <p class="text-sm font-label font-bold text-on-surface-variant/60 tracking-wider">RESOURCES
+                            ACTIVE</p>
+                        <h4 class="font-headline text-3xl font-black">142</h4>
+                    </div>
+                </div>
+            </section>
+            <!-- Bottom Row: Recent Artifacts & Milestones -->
+            <section class="grid grid-cols-12 gap-8">
+                <!-- Recent Artifacts -->
+                <div class="col-span-12 lg:col-span-7">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-headline text-xl font-bold">Recent Artifacts</h3>
+                        <button class="text-primary font-bold text-sm hover:underline">View All Files</button>
+                    </div>
+                    <div id="artifacts-list" class="space-y-4">
+                        <div
+                            class="bg-surface-container-lowest p-4 rounded-xl flex items-center hover:bg-surface transition-colors cursor-pointer group">
+                            <div
+                                class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center mr-4 group-hover:bg-white">
+                                <span class="material-symbols-outlined text-primary"
+                                    data-icon="description">description</span>
+                            </div>
+                            <div class="flex-1">
+                                <h5 class="text-sm font-bold text-on-surface">Nexus_Architecture_V2.pdf</h5>
+                                <p class="text-xs text-on-surface-variant">Updated 2h ago by Phuong Tran</p>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span
+                                    class="text-[10px] font-label font-bold text-on-surface-variant tracking-wider">2.4
+                                    MB</span>
+                                <button
+                                    class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors"
+                                    data-icon="more_vert">more_vert</button>
+                            </div>
+                        </div>
+                        <!-- Artifact 2 -->
+                        <div
+                            class="bg-surface-container-lowest p-4 rounded-xl flex items-center hover:bg-surface transition-colors cursor-pointer group">
+                            <div
+                                class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center mr-4 group-hover:bg-white">
+                                <span class="material-symbols-outlined text-secondary" data-icon="image">image</span>
+                            </div>
+                            <div class="flex-1">
+                                <h5 class="text-sm font-bold text-on-surface">Hero_Conceptual_Art.png</h5>
+                                <p class="text-xs text-on-surface-variant">Uploaded 5h ago by Media Team</p>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span
+                                    class="text-[10px] font-label font-bold text-on-surface-variant tracking-wider">12.8
+                                    MB</span>
+                                <button
+                                    class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors"
+                                    data-icon="more_vert">more_vert</button>
+                            </div>
+                        </div>
+                        <!-- Artifact 3 -->
+                        <div
+                            class="bg-surface-container-lowest p-4 rounded-xl flex items-center hover:bg-surface transition-colors cursor-pointer group">
+                            <div
+                                class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center mr-4 group-hover:bg-white">
+                                <span class="material-symbols-outlined text-tertiary"
+                                    data-icon="table_view">table_view</span>
+                            </div>
+                            <div class="flex-1">
+                                <h5 class="text-sm font-bold text-on-surface">Budget_Analysis_Q4.xlsx</h5>
+                                <p class="text-xs text-on-surface-variant">Shared 1d ago by Financials</p>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span
+                                    class="text-[10px] font-label font-bold text-on-surface-variant tracking-wider">1.1
+                                    MB</span>
+                                <button
+                                    class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors"
+                                    data-icon="more_vert">more_vert</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Upcoming Milestones -->
+                <div class="col-span-12 lg:col-span-5">
+                    <div class="bg-surface-container-low p-8 rounded-full h-full relative overflow-hidden">
+                        <h3 class="font-headline text-xl font-bold mb-8">Strategic Milestones</h3>
+                        <div id="milestones-list" class="space-y-8 relative">
+                            <!-- Vertical Line -->
+                            <div class="absolute left-3 top-2 bottom-2 w-[1px] bg-outline-variant/30"></div>
+                            <!-- Milestone 1 -->
+                            <div class="relative pl-10">
+                                <div
+                                    class="absolute left-0 top-1.5 w-6 h-6 bg-primary rounded-full flex items-center justify-center border-4 border-surface-container-low">
+                                    <span class="w-1.5 h-1.5 bg-white rounded-full"></span>
+                                </div>
+                                <div class="space-y-1">
+                                    <p class="text-[10px] font-bold text-primary tracking-widest uppercase">Oct 30</p>
+                                    <h6 class="text-sm font-bold">Nexus Beta Integration</h6>
+                                    <p class="text-xs text-on-surface-variant line-clamp-1">Syncing core modules with
+                                        legacy DBs</p>
+                                </div>
+                            </div>
+                            <!-- Milestone 2 -->
+                            <div class="relative pl-10">
+                                <div
+                                    class="absolute left-0 top-1.5 w-6 h-6 bg-white border-2 border-primary rounded-full flex items-center justify-center">
+                                    <span class="w-1.5 h-1.5 bg-primary rounded-full opacity-20"></span>
+                                </div>
+                                <div class="space-y-1">
+                                    <p class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">
+                                        Nov 12</p>
+                                    <h6 class="text-sm font-bold">Shareholder Audit</h6>
+                                    <p class="text-xs text-on-surface-variant line-clamp-1">Preparing financial
+                                        visibility dashboard</p>
+                                </div>
+                            </div>
+                            <!-- Milestone 3 -->
+                            <div class="relative pl-10 opacity-60">
+                                <div
+                                    class="absolute left-0 top-1.5 w-6 h-6 bg-white border-2 border-outline-variant rounded-full flex items-center justify-center">
+                                </div>
+                                <div class="space-y-1">
+                                    <p class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">
+                                        Dec 01</p>
+                                    <h6 class="text-sm font-bold">Global Launch Event</h6>
+                                    <p class="text-xs text-on-surface-variant line-clamp-1">Full suite accessibility for
+                                        all regional offices</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- AI Insight Floating Chip -->
+                        <div
+                            class="mt-12 glass-panel p-4 rounded-xl border border-white/40 shadow-sm flex items-start space-x-3">
+                            <span class="material-symbols-outlined text-tertiary mt-0.5"
+                                data-icon="auto_awesome">auto_awesome</span>
+                            <div>
+                                <p class="text-xs font-bold text-on-tertiary-container uppercase tracking-tight">AI
+                                    Prediction</p>
+                                <p class="text-xs text-on-tertiary-container/80 leading-relaxed">Milestone "Nexus Beta"
+                                    is at 12% risk of delay based on current commit velocity.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const API_BASE = 'http://localhost:3000/api';
+        const token = localStorage.getItem('auth_token');
+        if (!token) window.location.href = 'login.html';
+
+        async function api(method, path) {
+            const res = await fetch(API_BASE + path, {
+                method,
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (res.status === 401) { localStorage.clear(); window.location.href = 'login.html'; }
+            if (!res.ok) throw new Error('API Error');
+            return res.json();
+        }
+
+        function escapeHtml(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function formatDate(d) {
+            if (!d) return '';
+            return new Date(d).toLocaleDateString('vi-VN', { day: '2-digit', month: 'short' });
+        }
+
+        function formatBytes(b) {
+            if (!b) return '—';
+            if (b < 1048576) return (b / 1024).toFixed(0) + ' KB';
+            return (b / 1048576).toFixed(1) + ' MB';
+        }
+
+        const fileIcon = { document: 'description', image: 'image', design: 'design_services', archive: 'folder_zip', video: 'video_file', other: 'insert_drive_file' };
+
+        // ── Load metrics ─────────────────────────────
+        async function loadMetrics() {
+            try {
+                const [tasksData, projectsData] = await Promise.all([
+                    api('GET', '/tasks'),
+                    api('GET', '/projects')
+                ]);
+                const tasks = Array.isArray(tasksData) ? tasksData : (tasksData.items || []);
+                const projects = Array.isArray(projectsData) ? projectsData : (projectsData.items || []);
+                const done = tasks.filter(t => t.status === 'done').length;
+                const total = tasks.length;
+                const pct = total ? Math.round(done / total * 100) : 0;
+
+                const cards = document.getElementById('metric-cards');
+                if (cards) {
+                    cards.innerHTML = `
+                        <div class="bg-surface-container-high p-6 rounded-full flex-1 flex flex-col justify-center">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="material-symbols-outlined p-2 bg-white rounded-lg text-primary">trending_up</span>
+                                <span class="text-xs font-bold text-primary bg-white px-2 py-1 rounded-full">${pct}%</span>
+                            </div>
+                            <p class="text-sm font-bold text-on-surface-variant/60 tracking-wider">TASKS COMPLETED</p>
+                            <h4 class="font-['Manrope'] text-3xl font-black">${done} / ${total}</h4>
+                        </div>
+                        <div class="bg-surface-container-low p-6 rounded-full flex-1 flex flex-col justify-center">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="material-symbols-outlined p-2 bg-surface-container-highest rounded-lg text-secondary">folder_open</span>
+                            </div>
+                            <p class="text-sm font-bold text-on-surface-variant/60 tracking-wider">TOTAL PROJECTS</p>
+                            <h4 class="font-['Manrope'] text-3xl font-black">${projects.length}</h4>
+                        </div>`;
+                }
+            } catch { }
+        }
+
+        // ── Load recent artifacts (files) ─────────────
+        async function loadArtifacts() {
+            const list = document.getElementById('artifacts-list');
+            if (!list) return;
+            try {
+                const data = await api('GET', '/files?limit=5');
+                const files = (data.items || []);
+                if (!files.length) {
+                    list.innerHTML = '<p class="text-sm text-slate-400 px-4 py-6">No files yet</p>';
+                    return;
+                }
+                list.innerHTML = files.map(f => `
+                    <div class="bg-surface-container-lowest p-4 rounded-xl flex items-center hover:bg-surface transition-colors cursor-pointer group">
+                        <div class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center mr-4 group-hover:bg-white">
+                            <span class="material-symbols-outlined text-primary">${fileIcon[f.type] || 'insert_drive_file'}</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h5 class="text-sm font-bold text-on-surface truncate">${escapeHtml(f.originalName)}</h5>
+                            <p class="text-xs text-on-surface-variant">${formatDate(f.updatedAt)}${f.owner ? ' by ' + escapeHtml(f.owner.fullName || f.owner.email) : ''}</p>
+                        </div>
+                        <span class="text-[10px] font-bold text-on-surface-variant tracking-wider ml-3">${formatBytes(f.size)}</span>
+                    </div>`).join('');
+            } catch { }
+        }
+
+        // ── Load upcoming task milestones ─────────────
+        async function loadMilestones() {
+            const container = document.getElementById('milestones-list');
+            if (!container) return;
+            try {
+                const data = await api('GET', '/tasks?sortBy=dueDate&sortOrder=ASC&limit=4');
+                const tasks = Array.isArray(data) ? data : (data.items || []);
+                if (!tasks.length) return;
+                const priorityDot = { low: 'bg-blue-400', medium: 'bg-tertiary', high: 'bg-secondary', critical: 'bg-red-600' };
+                container.innerHTML = tasks.map((t, i) => `
+                    <div class="relative pl-10 ${i > 0 ? 'mt-8' : ''}">
+                        <div class="absolute left-0 top-1.5 w-6 h-6 ${priorityDot[t.priority] || 'bg-primary'} rounded-full flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-[12px]" style="font-variation-settings:'FILL' 1">circle</span>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">${t.dueDate ? formatDate(t.dueDate) : 'No date'}</p>
+                            <h6 class="text-sm font-bold">${escapeHtml(t.title)}</h6>
+                            <p class="text-xs text-on-surface-variant line-clamp-1">${escapeHtml(t.description || t.status)}</p>
+                        </div>
+                    </div>`).join('');
+            } catch { }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadMetrics();
+            loadArtifacts();
+            loadMilestones();
+        });
+    </script>
+</body>
+
+</html>

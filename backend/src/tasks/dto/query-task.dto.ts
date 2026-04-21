@@ -1,5 +1,5 @@
 import { Type } from 'class-transformer';
-import { IsEnum, IsIn, IsInt, IsOptional, IsUUID, Max, Min } from 'class-validator';
+import { IsDateString, IsEnum, IsIn, IsInt, IsOptional, IsUUID, Max, Min } from 'class-validator';
 import { TaskPriority } from '../enums/task-priority.enum';
 import { TaskStatus } from '../enums/task-status.enum';
 
@@ -19,6 +19,16 @@ export class QueryTaskDto {
     @IsOptional()
     @IsEnum(TaskPriority)
     priority?: TaskPriority;
+
+    /** Lọc task theo deadline bắt đầu (dùng cho Calendar) */
+    @IsOptional()
+    @IsDateString()
+    startDate?: string;
+
+    /** Lọc task theo deadline kết thúc (dùng cho Calendar) */
+    @IsOptional()
+    @IsDateString()
+    endDate?: string;
 
     @IsOptional()
     @Type(() => Number)

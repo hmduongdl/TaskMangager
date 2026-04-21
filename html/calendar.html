@@ -5,10 +5,13 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Fluid Architect - Calendar Workspace</title>
+    <title>Calendar | Song Phuong Nexus</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link
-        href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Inter:wght@100..900&amp;display=swap"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
         rel="stylesheet" />
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
@@ -19,53 +22,53 @@
             theme: {
                 extend: {
                     "colors": {
-                        "secondary": "#515f74",
-                        "surface-tint": "#0054d6",
-                        "tertiary": "#006645",
-                        "tertiary-fixed-dim": "#4edea3",
-                        "surface-container-low": "#f2f3ff",
-                        "surface-container-lowest": "#ffffff",
-                        "surface-container": "#eaedff",
-                        "secondary-fixed-dim": "#b9c7df",
-                        "surface-dim": "#d2d9f4",
-                        "primary-fixed": "#dae1ff",
-                        "on-secondary-fixed-variant": "#3a485b",
-                        "on-secondary-fixed": "#0d1c2e",
-                        "secondary-container": "#d5e3fc",
-                        "primary-fixed-dim": "#b3c5ff",
-                        "on-primary-container": "#f8f7ff",
-                        "on-secondary": "#ffffff",
-                        "on-error": "#ffffff",
-                        "on-secondary-container": "#57657a",
-                        "on-tertiary-container": "#e1ffec",
-                        "surface": "#faf8ff",
-                        "surface-bright": "#faf8ff",
-                        "surface-container-highest": "#dae2fd",
-                        "surface-variant": "#dae2fd",
-                        "inverse-on-surface": "#eef0ff",
-                        "on-background": "#131b2e",
-                        "on-surface-variant": "#424656",
-                        "on-tertiary-fixed": "#002113",
-                        "on-surface": "#131b2e",
-                        "tertiary-container": "#008259",
-                        "on-error-container": "#93000a",
-                        "on-primary": "#ffffff",
-                        "on-primary-fixed-variant": "#003fa4",
-                        "on-tertiary-fixed-variant": "#005236",
-                        "background": "#faf8ff",
-                        "surface-container-high": "#e2e7ff",
-                        "inverse-primary": "#b3c5ff",
-                        "primary": "#0050cb",
+                        "on-surface": "#0d1c2e",
                         "error": "#ba1a1a",
-                        "tertiary-fixed": "#6ffbbe",
-                        "secondary-fixed": "#d5e3fc",
-                        "primary-container": "#0066ff",
-                        "outline-variant": "#c2c6d8",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-highest": "#d5e3fc",
+                        "secondary-fixed-dim": "#ffb3ac",
+                        "on-tertiary-fixed-variant": "#544600",
+                        "inverse-primary": "#c0c1ff",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "tertiary-fixed": "#ffe16e",
                         "on-tertiary": "#ffffff",
-                        "outline": "#727687",
-                        "on-primary-fixed": "#001849",
+                        "on-primary-container": "#9b9efe",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#b7131d",
+                        "tertiary-fixed-dim": "#e8c41d",
+                        "outline": "#777683",
+                        "on-surface-variant": "#464652",
+                        "on-background": "#0d1c2e",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#c9a900",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "surface-tint": "#5154af",
+                        "primary": "#161574",
+                        "primary-fixed": "#e1e0ff",
+                        "secondary-fixed": "#ffdad6",
+                        "on-tertiary-container": "#4c3e00",
+                        "on-primary-fixed": "#06016b",
+                        "surface-container": "#e6eeff",
+                        "surface": "#f8f9ff",
+                        "primary-container": "#2e308a",
+                        "on-primary-fixed-variant": "#393c95",
+                        "surface-variant": "#d5e3fc",
+                        "inverse-surface": "#233144",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary-fixed-variant": "#930010",
                         "error-container": "#ffdad6",
-                        "inverse-surface": "#283044"
+                        "surface-bright": "#f8f9ff",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#ccdbf3",
+                        "outline-variant": "#c7c5d3",
+                        "background": "#f8f9ff",
+                        "secondary-container": "#db3232",
+                        "on-tertiary-fixed": "#221b00",
+                        "on-secondary-fixed": "#410003",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#705d00"
                     },
                     "borderRadius": {
                         "DEFAULT": "0.125rem",
@@ -85,641 +88,509 @@
     <style>
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-            display: inline-block;
-            line-height: 1;
         }
 
-        .calendar-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
+        body {
+            font-family: 'Inter', sans-serif;
         }
 
-        .calendar-cell {
-            min-height: 120px;
-            border-right: 1px solid #f1f3f9;
-            border-bottom: 1px solid #f1f3f9;
-            position: relative;
-            transition: all 0.2s ease;
-        }
-
-        .calendar-cell:hover {
-            background-color: #f8faff;
-        }
-
-        .calendar-cell:hover .quick-add-btn {
-            opacity: 1;
-        }
-
-        .quick-add-btn {
-            opacity: 0;
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            transition: opacity 0.2s ease;
-        }
-
-        .task-chip {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            transition: transform 0.1s ease;
-        }
-
-        .task-chip:hover {
-            transform: translateY(-1px);
-            filter: brightness(0.95);
-        }
-
-        .availability-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-        }
-
-        .status-available {
-            background-color: #4edea3;
-        }
-
-        .status-busy {
-            background-color: #ba1a1a;
-        }
-
-        .status-away {
-            background-color: #f9a825;
+        h1,
+        h2,
+        h3,
+        .font-headline {
+            font-family: 'Manrope', sans-serif;
         }
     </style>
 </head>
 
-<body class="bg-surface font-body text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
-    <div class="flex min-h-screen">
-        <!-- SideNavBar Component -->
-        <aside
-            class="h-screen w-64 flex flex-col bg-surface-container-low dark:bg-slate-900 sticky top-0 shrink-0 border-r border-outline-variant/10">
-            <div class="flex flex-col h-full py-6">
-                <div class="px-6 mb-10 flex items-center gap-3">
-                    <div
-                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-white">
-                        <span class="material-symbols-outlined"
-                            style="font-variation-settings: 'FILL' 1;">architecture</span>
-                    </div>
-                    <div>
-                        <h1 class="text-xl font-bold font-headline text-primary dark:text-[#0066ff] tracking-tighter">
-                            Fluid Architect</h1>
-                        <p class="text-[10px] uppercase tracking-widest text-secondary font-bold opacity-70">Premium
-                            Workspace</p>
-                    </div>
-                </div>
-                <div class="px-4 mb-8">
-                    <button
-                        class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-gradient-to-br from-primary to-primary-container text-white rounded-xl font-headline font-semibold shadow-lg shadow-primary/20 hover:scale-[0.98] transition-transform">
-                        <span class="material-symbols-outlined text-sm">add</span>
-                        <span>New Project</span>
-                    </button>
-                </div>
-                <nav class="flex-1 px-4 space-y-1">
-                    <a class="flex items-center gap-3 px-4 py-3 rounded-full text-slate-500 font-medium hover:bg-[#eaedff] transition-all duration-200"
-                        href="index.html">
-                        <span class="material-symbols-outlined">dashboard</span>
-                        <span class="font-headline text-sm tracking-tight">Overview</span>
-                    </a>
-                    <a class="flex items-center gap-3 px-4 py-3 rounded-full text-slate-500 font-medium hover:bg-[#eaedff] transition-all duration-200"
-                        href="#">
-                        <span class="material-symbols-outlined">view_kanban</span>
-                        <span class="font-headline text-sm tracking-tight">Task Board</span>
-                    </a>
-                    <a class="flex items-center gap-3 px-4 py-3 rounded-full text-primary dark:text-[#0066ff] font-bold border-r-4 border-primary transition-all duration-200 bg-surface-container"
-                        href="calendar.html">
-                        <span class="material-symbols-outlined"
-                            style="font-variation-settings: 'FILL' 1;">calendar_month</span>
-                        <span class="font-headline text-sm tracking-tight">Calendar</span>
-                    </a>
-                    <a class="flex items-center gap-3 px-4 py-3 rounded-full text-slate-500 font-medium hover:bg-[#eaedff] transition-all duration-200"
-                        href="#">
-                        <span class="material-symbols-outlined">group</span>
-                        <span class="font-headline text-sm tracking-tight">Team</span>
-                    </a>
-                </nav>
-                <div class="mt-auto px-4 space-y-1 border-t border-outline-variant/10 pt-6">
-                    <a class="flex items-center gap-3 px-4 py-3 rounded-full text-slate-500 font-medium hover:bg-[#eaedff] transition-all duration-200"
-                        href="#">
-                        <span class="material-symbols-outlined">settings</span>
-                        <span class="font-headline text-sm tracking-tight">Settings</span>
-                    </a>
-                    <a class="flex items-center gap-3 px-4 py-3 rounded-full text-slate-500 font-medium hover:bg-[#eaedff] transition-all duration-200"
-                        href="#">
-                        <span class="material-symbols-outlined">help</span>
-                        <span class="font-headline text-sm tracking-tight">Support</span>
-                    </a>
+<body class="bg-surface text-on-surface overflow-hidden flex h-screen">
+    <!-- SideNavBar -->
+    <aside class="flex flex-col h-screen p-4 gap-2 bg-[#eff4ff] dark:bg-[#0a1626] w-64 flex-shrink-0 z-20">
+        <div class="mb-8 px-2 pt-2">
+            <h1 class="font-['Manrope'] font-black text-lg tracking-tighter text-[#161574] dark:text-[#dce9ff]">Nexus
+                Sovereign</h1>
+            <p class="text-xs text-[#5a6c81] dark:text-[#a1b2c7] font-medium">Enterprise Intelligence</p>
+        </div>
+        <nav class="flex-grow space-y-1">
+            <a class="flex items-center gap-3 px-3 py-2 text-[#5a6c81] dark:text-[#a1b2c7] font-medium hover:bg-[#dce9ff] dark:hover:bg-[#1a2c42] transition-all rounded-lg group"
+                href="index.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span>Dashboard</span>
+            </a>
+            <!-- Active State: Calendar -->
+            <a class="flex items-center gap-3 px-3 py-2 bg-[#ffffff] dark:bg-[#161574] text-[#161574] dark:text-white font-bold rounded-lg translate-x-1 duration-300"
+                href="#">
+                <span class="material-symbols-outlined">calendar_today</span>
+                <span>Calendar</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-[#5a6c81] dark:text-[#a1b2c7] font-medium hover:bg-[#dce9ff] dark:hover:bg-[#1a2c42] transition-all rounded-lg"
+                href="projects.html">
+                <span class="material-symbols-outlined">folder_open</span>
+                <span>Projects</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-[#5a6c81] dark:text-[#a1b2c7] font-medium hover:bg-[#dce9ff] dark:hover:bg-[#1a2c42] transition-all rounded-lg"
+                href="#">
+                <span class="material-symbols-outlined">groups</span>
+                <span>Team</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-[#5a6c81] dark:text-[#a1b2c7] font-medium hover:bg-[#dce9ff] dark:hover:bg-[#1a2c42] transition-all rounded-lg"
+                href="#">
+                <span class="material-symbols-outlined">query_stats</span>
+                <span>Analytics</span>
+            </a>
+        </nav>
+        <div class="mt-auto space-y-1">
+            <button
+                class="w-full mb-6 bg-primary-container text-white py-2.5 rounded-xl font-headline font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity shadow-sm">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+                Schedule Event
+            </button>
+            <a class="flex items-center gap-3 px-3 py-2 text-[#5a6c81] dark:text-[#a1b2c7] font-medium hover:bg-[#dce9ff] dark:hover:bg-[#1a2c42] transition-all rounded-lg"
+                href="#">
+                <span class="material-symbols-outlined">help_outline</span>
+                <span>Support</span>
+            </a>
+            <a id="btn-logout"
+                class="flex items-center gap-3 px-3 py-2 text-[#5a6c81] dark:text-[#a1b2c7] font-medium hover:bg-[#dce9ff] dark:hover:bg-[#1a2c42] transition-all rounded-lg cursor-pointer"
+                href="#">
+                <span class="material-symbols-outlined">logout</span>
+                <span>Sign Out</span>
+            </a>
+        </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="flex-grow flex flex-col min-w-0 bg-surface">
+        <!-- TopAppBar -->
+        <header
+            class="flex justify-between items-center w-full px-8 py-3 max-w-full bg-[#f8f9ff] dark:bg-[#0d1c2e] z-10">
+            <div class="flex items-center gap-4">
+                <span class="text-xl font-extrabold font-['Manrope'] text-[#161574] dark:text-[#eff4ff]">Song Phuong
+                    Nexus</span>
+                <div
+                    class="hidden md:flex items-center ml-8 bg-surface-container-low px-4 py-1.5 rounded-full ring-1 ring-outline-variant/15">
+                    <span class="material-symbols-outlined text-outline text-lg mr-2">search</span>
+                    <input class="bg-transparent border-none focus:ring-0 text-sm w-64 placeholder-outline"
+                        placeholder="Search calendar or tasks..." type="text" />
                 </div>
             </div>
-        </aside>
-        <!-- Main Content Area -->
-        <main class="flex-1 flex flex-col min-w-0 bg-[#f9fbff]">
-            <!-- TopAppBar Component -->
-            <header
-                class="w-full h-16 sticky top-0 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-[0_2px_4px_rgba(19,27,46,0.02)]">
-                <div class="flex items-center justify-between px-8 w-full h-full">
-                    <div class="flex items-center gap-4 flex-1">
-                        <div class="relative w-full max-w-md">
-                            <span
-                                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
-                            <input
-                                class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-outline"
-                                placeholder="Search tasks, deadlines..." type="text" />
+            <div class="flex items-center gap-6">
+                <button
+                    class="material-symbols-outlined text-on-surface hover:bg-[#dce9ff]/50 transition-colors p-2 rounded-full">notifications</button>
+                <button
+                    class="material-symbols-outlined text-on-surface hover:bg-[#dce9ff]/50 transition-colors p-2 rounded-full">settings</button>
+                <div class="h-8 w-8 rounded-full overflow-hidden bg-surface-container-high ring-2 ring-primary/10">
+                    <img class="w-full h-full object-cover"
+                        data-alt="close-up portrait of a professional male executive in a corporate setting with soft natural light"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyQRoaREX1aD_m7Cye7pairArhVpr-u3L5wmhPNyA_UO4cenzwBNNBKlGwHxct4o_F4GsIMODqgRjWZAtbgeFPtdKcqW_xXJyR0AG5eCR2WWoidwVinpPaXCVcUVhytECH3tFUUqusN2ApaI08xcjo4-6pYEMqVukb8T8hb5XOFtvd_U8HeCMlwmgzhEUf5Q1qeRmg2zqT8n3Y9Su0Rl3n6vhTMSGX3gw0rY7QCbFfRNAN7lja-lZ5kkufJeBiz3pdhtuofQ_msTw" />
+                </div>
+            </div>
+        </header>
+        <!-- Page Content -->
+        <div class="flex flex-grow overflow-hidden">
+            <!-- Calendar Section -->
+            <div class="flex-grow flex flex-col p-6 overflow-y-auto">
+                <!-- Calendar Header -->
+                <div class="flex items-center justify-between mb-8">
+                    <div class="flex items-center gap-4">
+                        <h2 id="calendar-title" class="text-2xl font-headline font-extrabold text-primary">October 2024
+                        </h2>
+                        <div class="flex bg-surface-container-low p-1 rounded-lg">
+                            <button id="btn-prev-month"
+                                class="p-1.5 hover:bg-surface-container-lowest rounded-md transition-all">
+                                <span class="material-symbols-outlined text-on-surface-variant">chevron_left</span>
+                            </button>
+                            <button id="btn-next-month"
+                                class="p-1.5 hover:bg-surface-container-lowest rounded-md transition-all">
+                                <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                            </button>
                         </div>
                     </div>
+                    <div class="flex bg-surface-container-low p-1 rounded-xl shadow-sm">
+                        <button
+                            class="px-4 py-1.5 text-sm font-semibold rounded-lg text-on-surface-variant hover:bg-surface-container-lowest transition-all">Day</button>
+                        <button
+                            class="px-4 py-1.5 text-sm font-semibold rounded-lg text-on-surface-variant hover:bg-surface-container-lowest transition-all">Week</button>
+                        <button
+                            class="px-4 py-1.5 text-sm font-semibold rounded-lg bg-surface-container-lowest text-primary shadow-sm">Month</button>
+                    </div>
+                </div>
+                <!-- Calendar Grid -->
+                <div id="calendar-grid"
+                    class="flex-grow grid grid-cols-7 border-collapse h-full min-h-[600px] gap-px bg-outline-variant/10 rounded-2xl overflow-hidden shadow-[0_0_40px_rgba(13,28,46,0.03)]">
+                    <!-- Day Headers -->
+                    <div
+                        class="bg-surface-container-low py-3 text-center text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">
+                        Mon</div>
+                    <div
+                        class="bg-surface-container-low py-3 text-center text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">
+                        Tue</div>
+                    <div
+                        class="bg-surface-container-low py-3 text-center text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">
+                        Wed</div>
+                    <div
+                        class="bg-surface-container-low py-3 text-center text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">
+                        Thu</div>
+                    <div
+                        class="bg-surface-container-low py-3 text-center text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">
+                        Fri</div>
+                    <div
+                        class="bg-surface-container-low py-3 text-center text-[10px] font-bold text-on-surface-variant tracking-widest uppercase text-secondary">
+                        Sat</div>
+                    <div
+                        class="bg-surface-container-low py-3 text-center text-[10px] font-bold text-on-surface-variant tracking-widest uppercase text-secondary">
+                        Sun</div>
+                    <!-- Row 1 -->
+                    <div class="bg-surface-container-lowest p-2 min-h-[120px] opacity-40 text-xs font-medium">30</div>
+                    <div class="bg-surface-container-lowest p-2 min-h-[120px]">
+                        <span class="text-xs font-bold text-primary">1</span>
+                        <div class="mt-2 space-y-1">
+                            <div
+                                class="px-2 py-1 bg-surface-container-high text-[10px] font-bold text-primary border-l-4 border-primary rounded-r">
+                                Q4 Planning</div>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-lowest p-2 min-h-[120px]">
+                        <span class="text-xs font-bold text-primary">2</span>
+                    </div>
+                    <div class="bg-surface-container-lowest p-2 min-h-[120px]">
+                        <span class="text-xs font-bold text-primary">3</span>
+                        <div class="mt-2 space-y-1">
+                            <div
+                                class="px-2 py-1 bg-secondary/10 text-[10px] font-bold text-secondary border-l-4 border-secondary rounded-r">
+                                Urgent Audit</div>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-lowest p-2 min-h-[120px]">
+                        <span class="text-xs font-bold text-primary">4</span>
+                    </div>
+                    <div class="bg-surface-container-low/50 p-2 min-h-[120px]">
+                        <span class="text-xs font-bold text-secondary">5</span>
+                    </div>
+                    <div class="bg-surface-container-low/50 p-2 min-h-[120px]">
+                        <span class="text-xs font-bold text-secondary">6</span>
+                    </div>
+                    <!-- Row 2 (Current Week Style) -->
+                    <div class="bg-surface-container-lowest p-2 min-h-[120px]">
+                        <span class="text-xs font-bold text-primary">7</span>
+                    </div>
+                    <div class="bg-surface-container-lowest p-2 min-h-[120px]">
+                        <span class="text-xs font-bold text-primary">8</span>
+                        <div class="mt-2 space-y-1">
+                            <div
+                                class="px-2 py-1 bg-[#fff8e1] text-[10px] font-bold text-[#b45309] border-l-4 border-tertiary rounded-r">
+                                Review Nexus UI</div>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-lowest p-2 min-h-[120px] ring-2 ring-primary/20 ring-inset">
+                        <span
+                            class="inline-flex items-center justify-center w-6 h-6 bg-primary text-white text-xs font-bold rounded-full">9</span>
+                        <div class="mt-2 space-y-1">
+                            <div
+                                class="px-2 py-1 bg-primary/10 text-[10px] font-bold text-primary border-l-4 border-primary rounded-r">
+                                Team Standup</div>
+                            <div
+                                class="px-2 py-1 bg-secondary/10 text-[10px] font-bold text-secondary border-l-4 border-secondary rounded-r">
+                                Production Deployment</div>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-lowest p-2 min-h-[120px]">
+                        <span class="text-xs font-bold text-primary">10</span>
+                    </div>
+                    <div class="bg-surface-container-lowest p-2 min-h-[120px]">
+                        <span class="text-xs font-bold text-primary">11</span>
+                    </div>
+                    <div class="bg-surface-container-low/50 p-2 min-h-[120px]">
+                        <span class="text-xs font-bold text-secondary">12</span>
+                    </div>
+                    <div class="bg-surface-container-low/50 p-2 min-h-[120px]">
+                        <span class="text-xs font-bold text-secondary">13</span>
+                    </div>
+                    <!-- Row 3 -->
+                    <div class="bg-surface-container-lowest p-2 min-h-[120px]"><span
+                            class="text-xs font-bold text-primary">14</span></div>
+                    <div class="bg-surface-container-lowest p-2 min-h-[120px]">
+                        <span class="text-xs font-bold text-primary">15</span>
+                        <div class="mt-2 space-y-1">
+                            <div
+                                class="px-2 py-1 bg-blue-100 text-[10px] font-bold text-blue-700 border-l-4 border-blue-600 rounded-r">
+                                Research Sync</div>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-lowest p-2 min-h-[120px]"><span
+                            class="text-xs font-bold text-primary">16</span></div>
+                    <div class="bg-surface-container-lowest p-2 min-h-[120px]"><span
+                            class="text-xs font-bold text-primary">17</span></div>
+                    <div class="bg-surface-container-lowest p-2 min-h-[120px]"><span
+                            class="text-xs font-bold text-primary">18</span></div>
+                    <div class="bg-surface-container-low/50 p-2 min-h-[120px]"><span
+                            class="text-xs font-bold text-secondary">19</span></div>
+                    <div class="bg-surface-container-low/50 p-2 min-h-[120px]"><span
+                            class="text-xs font-bold text-secondary">20</span></div>
+                </div>
+            </div>
+            <!-- Right Sidebar: Availability & Insights -->
+            <aside class="w-80 bg-surface-container-low flex flex-col p-6 gap-6 overflow-y-auto">
+                <!-- Nexus AI Insights -->
+                <section class="space-y-4">
                     <div class="flex items-center gap-2">
-                        <!-- Check-in/out Indicator -->
-                        <div
-                            class="flex items-center bg-surface-container px-3 py-1.5 rounded-full border border-outline-variant/20 mr-2">
-                            <div class="w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-pulse mr-2"></div>
-                            <span class="text-[11px] font-bold text-on-surface mr-3">Checked In</span>
-                            <button
-                                class="text-[10px] font-black uppercase text-primary hover:text-primary-container transition-colors">Check
-                                Out</button>
-                        </div>
+                        <span class="material-symbols-outlined text-tertiary"
+                            style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                        <h3 class="font-headline font-bold text-sm tracking-tight">Nexus AI Assistant</h3>
+                    </div>
+                    <div class="bg-white/80 backdrop-blur-md p-4 rounded-xl border-l-4 border-tertiary shadow-sm">
+                        <p class="text-xs font-medium text-on-surface-variant leading-relaxed">
+                            <span class="text-tertiary font-bold">Upcoming Deadline:</span> Deployment of Nexus
+                            Sovereign is scheduled for tomorrow. 4 tasks remain in High Priority.
+                        </p>
                         <button
-                            class="hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full p-2 transition-all duration-300">
-                            <span class="material-symbols-outlined text-secondary">notifications</span>
-                        </button>
-                        <button
-                            class="hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full p-2 transition-all duration-300">
-                            <span class="material-symbols-outlined text-secondary">chat_bubble</span>
-                        </button>
-                        <div class="h-8 w-px bg-outline-variant/30 mx-2"></div>
-                        <div class="flex items-center gap-3 pl-2">
-                            <div class="text-right hidden sm:block">
-                                <p class="text-xs font-bold font-headline">Alex Rivera</p>
-                                <div class="flex items-center justify-end gap-1">
-                                    <div class="w-1.5 h-1.5 rounded-full status-available"></div>
-                                    <p class="text-[10px] text-secondary">Available</p>
-                                </div>
-                            </div>
-                            <img alt="User Profile"
-                                class="w-10 h-10 rounded-full ring-2 ring-surface border-2 border-primary/10"
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyijNAhap05C0sBxwJ7Q4qowT7QnngKJrCKDkevtpjLxpBquremn9DFZAdh9exLFegcypN7YtwKhRZecgVTQ-6Va6w4JB-HRorXY3YUMjaH6HjPjtURDSSpUWOf5E1f1soo1sW6ufiYds1K1NJ1x2Z-jxPa7ilAgP4beoG9azfaZVO6n9gnlGavZHyx9tr0b4jZrYoS85HTHk0pJP8GM_BlvosKcqs5D0nScHBOcIYVx21lFs09jSiZgWOZsVeS3r8MMlyXlkxfPM" />
-                        </div>
+                            class="mt-3 text-[10px] font-black tracking-widest text-primary uppercase hover:underline">View
+                            Roadmap</button>
                     </div>
-                </div>
-            </header>
-            <!-- Calendar View Body -->
-            <div class="p-8 flex-1 flex gap-8">
-                <!-- Left Content: Calendar -->
-                <div class="flex-1 flex flex-col min-w-0">
-                    <div class="flex items-center justify-between mb-8">
-                        <div class="flex items-center gap-6">
-                            <div>
-                                <h2 class="text-3xl font-black font-headline text-on-surface tracking-tighter">October
-                                    2024</h2>
-                                <div class="flex items-center gap-2 text-secondary">
-                                    <span class="material-symbols-outlined text-sm">group</span>
-                                    <p class="font-medium text-sm">12 team deadlines • 4 members active</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <button class="p-2 hover:bg-surface-container rounded-full transition-colors">
-                                    <span class="material-symbols-outlined">chevron_left</span>
-                                </button>
-                                <button
-                                    class="px-4 py-1.5 text-xs font-bold bg-white border border-outline-variant/30 rounded-lg hover:bg-surface-container transition-colors">Today</button>
-                                <button class="p-2 hover:bg-surface-container rounded-full transition-colors">
-                                    <span class="material-symbols-outlined">chevron_right</span>
-                                </button>
-                            </div>
-                        </div>
+                </section>
+                <!-- Team Availability -->
+                <section class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-headline font-bold text-sm tracking-tight">Team Availability</h3>
+                        <span class="text-[10px] font-bold text-outline uppercase tracking-wider">Live</span>
+                    </div>
+                    <div class="space-y-3">
+                        <!-- Member 1 -->
                         <div
-                            class="flex items-center bg-surface-container-low p-1 rounded-xl shadow-sm border border-outline-variant/10">
-                            <button
-                                class="px-4 py-2 text-sm font-semibold rounded-lg text-secondary hover:bg-white transition-all">Week</button>
-                            <button
-                                class="px-4 py-2 text-sm font-bold rounded-lg bg-white shadow-sm text-primary transition-all">Month</button>
-                            <button
-                                class="px-4 py-2 text-sm font-semibold rounded-lg text-secondary hover:bg-white transition-all">Year</button>
-                        </div>
-                    </div>
-                    <div
-                        class="bg-white rounded-[1.5rem] shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-outline-variant/20 overflow-hidden">
-                        <!-- Calendar Header Days -->
-                        <div class="calendar-grid border-b border-outline-variant/20 bg-slate-50/50">
-                            <div
-                                class="py-3 text-center text-[11px] font-black font-headline text-secondary tracking-widest uppercase">
-                                Sun</div>
-                            <div
-                                class="py-3 text-center text-[11px] font-black font-headline text-secondary tracking-widest uppercase">
-                                Mon</div>
-                            <div
-                                class="py-3 text-center text-[11px] font-black font-headline text-secondary tracking-widest uppercase">
-                                Tue</div>
-                            <div
-                                class="py-3 text-center text-[11px] font-black font-headline text-secondary tracking-widest uppercase">
-                                Wed</div>
-                            <div
-                                class="py-3 text-center text-[11px] font-black font-headline text-secondary tracking-widest uppercase">
-                                Thu</div>
-                            <div
-                                class="py-3 text-center text-[11px] font-black font-headline text-secondary tracking-widest uppercase">
-                                Fri</div>
-                            <div
-                                class="py-3 text-center text-[11px] font-black font-headline text-secondary tracking-widest uppercase">
-                                Sat</div>
-                        </div>
-                        <!-- Calendar Main Grid -->
-                        <div class="calendar-grid">
-                            <!-- Previous Month -->
-                            <div class="calendar-cell bg-slate-50/30 p-3 opacity-40">
-                                <span class="text-xs font-bold">29</span>
-                            </div>
-                            <div class="calendar-cell bg-slate-50/30 p-3 opacity-40">
-                                <span class="text-xs font-bold">30</span>
-                            </div>
-                            <!-- Row 1 -->
-                            <div class="calendar-cell p-3">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-xs font-bold text-secondary">1</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                                <div class="mt-2 space-y-1">
+                            class="flex items-center justify-between p-2 rounded-lg bg-white/40 hover:bg-white transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="relative h-9 w-9 rounded-full">
+                                    <img class="w-full h-full object-cover rounded-full"
+                                        data-alt="professional headshot of a woman smiling with warm professional background light"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF_jL-exs-1oc2RM1A09J3pxE4zPKxbkSXg0k4npcwuDINYW63_7zgZs1c-h2mydT7zUUHWE01CK1lTsVYGzPSBGUWLGsL87K7IjP4T5YloAu7DLq65INHdvUszGZVkghg4ubiflvHcawanDVJF6usxbGEaPfXMh0WVR2tejPGIyTiIDue0gbHa3SQMUVVs14bJ2KqskwByikQWiWp2wHUXWEgUhH9ktoJ8NUCuYVFEb35NlYDoDTrmwdFoWoP2jwUtMWIYrHZX8U" />
                                     <div
-                                        class="task-chip bg-tertiary/10 text-tertiary text-[10px] px-2 py-1 rounded border-l-2 border-tertiary font-bold">
-                                        Client Review</div>
+                                        class="absolute bottom-0 right-0 h-2.5 w-2.5 bg-emerald-500 border-2 border-white rounded-full">
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-on-surface">Elena Rodriguez</p>
+                                    <p class="text-[10px] text-on-surface-variant">Design Lead</p>
                                 </div>
                             </div>
-                            <div class="calendar-cell p-3">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-xs font-bold text-secondary">2</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="calendar-cell p-3">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-xs font-bold text-secondary">3</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                                <div class="mt-2 space-y-1">
-                                    <div
-                                        class="task-chip bg-primary text-white text-[10px] px-2 py-1 rounded font-bold shadow-sm">
-                                        Phase 1 Delivery</div>
-                                </div>
-                            </div>
-                            <div class="calendar-cell p-3">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-xs font-bold text-secondary">4</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="calendar-cell p-3">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-xs font-bold text-secondary">5</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <!-- Row 2 -->
-                            <div class="calendar-cell p-3">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-xs font-bold text-secondary">6</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="calendar-cell p-3">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-xs font-bold text-secondary">7</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                                <div class="mt-2 space-y-1">
-                                    <div
-                                        class="task-chip bg-secondary-container text-on-secondary-container text-[10px] px-2 py-1 rounded border border-secondary/20 font-bold">
-                                        Team Sync</div>
-                                </div>
-                            </div>
-                            <div class="calendar-cell p-3">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-xs font-bold text-secondary">8</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <!-- Today -->
-                            <div class="calendar-cell p-3 bg-primary/5 ring-1 ring-primary/20 ring-inset">
-                                <div class="flex justify-between items-start">
-                                    <span
-                                        class="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-white text-xs font-bold">9</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md opacity-100">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                                <div class="mt-2 space-y-1">
-                                    <div class="task-chip bg-error text-white text-[10px] px-2 py-1 rounded font-bold">
-                                        Handoff Alpha</div>
-                                    <div
-                                        class="task-chip bg-primary/10 text-primary text-[10px] px-2 py-1 rounded font-bold border border-primary/20">
-                                        Design Audit</div>
-                                </div>
-                                <!-- Today Availability Indicator -->
-                                <div class="absolute bottom-2 right-2 flex gap-1">
-                                    <div class="w-1.5 h-1.5 rounded-full status-available"></div>
-                                    <div class="w-1.5 h-1.5 rounded-full status-busy"></div>
-                                    <div class="w-1.5 h-1.5 rounded-full status-available"></div>
-                                </div>
-                            </div>
-                            <div class="calendar-cell p-3">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-xs font-bold text-secondary">10</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="calendar-cell p-3">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-xs font-bold text-secondary">11</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="calendar-cell p-3">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-xs font-bold text-secondary">12</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <!-- Row 3 -->
-                            <div class="calendar-cell p-3">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-xs font-bold text-secondary">13</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="calendar-cell p-3">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-xs font-bold text-secondary">14</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                                <div class="mt-2 space-y-1">
-                                    <div
-                                        class="task-chip bg-primary-fixed text-on-primary-fixed-variant text-[10px] px-2 py-1 rounded font-bold">
-                                        Investor Pitch</div>
-                                </div>
-                            </div>
-                            <div class="calendar-cell p-3">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-xs font-bold text-secondary">15</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="calendar-cell p-3">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-xs font-bold text-secondary">16</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="calendar-cell p-3">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-xs font-bold text-secondary">17</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                                <div class="mt-2 space-y-1">
-                                    <div
-                                        class="task-chip bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] px-2 py-1 rounded font-bold">
-                                        Site Visit</div>
-                                </div>
-                            </div>
-                            <div class="calendar-cell p-3">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-xs font-bold text-secondary">18</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="calendar-cell p-3">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-xs font-bold text-secondary">19</span>
-                                    <button
-                                        class="quick-add-btn p-1 bg-primary text-white rounded-md hover:scale-110 shadow-md">
-                                        <span class="material-symbols-outlined text-[14px]">add</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Right Sidebar: Filters & Upcoming -->
-                <div class="w-80 flex flex-col gap-6 shrink-0">
-                    <!-- My Availability Section -->
-                    <section
-                        class="bg-surface-container-low rounded-[1.5rem] p-6 space-y-4 border border-outline-variant/10 shadow-sm">
-                        <div class="flex items-center justify-between">
-                            <h3 class="text-base font-black font-headline tracking-tight text-on-surface">My
-                                Availability</h3>
                             <span
-                                class="text-[10px] font-bold text-primary px-2 py-0.5 bg-primary/10 rounded-full">Syncing...</span>
+                                class="text-[10px] font-bold px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-full">Free</span>
                         </div>
-                        <div class="grid grid-cols-3 gap-2">
-                            <button
-                                class="flex flex-col items-center gap-1 p-2 rounded-xl border-2 border-tertiary bg-tertiary/5 transition-all">
-                                <div class="w-2.5 h-2.5 rounded-full status-available"></div>
-                                <span class="text-[10px] font-bold">Active</span>
-                            </button>
-                            <button
-                                class="flex flex-col items-center gap-1 p-2 rounded-xl border border-outline-variant/20 hover:border-error/30 hover:bg-error/5 transition-all">
-                                <div class="w-2.5 h-2.5 rounded-full status-busy"></div>
-                                <span class="text-[10px] font-bold text-secondary">Busy</span>
-                            </button>
-                            <button
-                                class="flex flex-col items-center gap-1 p-2 rounded-xl border border-outline-variant/20 hover:border-away/30 hover:bg-surface-container transition-all">
-                                <div class="w-2.5 h-2.5 rounded-full status-away"></div>
-                                <span class="text-[10px] font-bold text-secondary">Away</span>
-                            </button>
-                        </div>
-                        <div class="pt-2">
-                            <label class="flex items-center gap-2 cursor-pointer">
-                                <div class="relative inline-flex items-center">
-                                    <input checked="" class="sr-only peer" type="checkbox" />
+                        <!-- Member 2 -->
+                        <div
+                            class="flex items-center justify-between p-2 rounded-lg bg-white/40 hover:bg-white transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="relative h-9 w-9 rounded-full">
+                                    <img class="w-full h-full object-cover rounded-full"
+                                        data-alt="close-up of a diverse male professional in tech casual attire with focused expression"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzw0X5Q9PeuAU7tv2FtjCMGuNSYZVDy7yrn_Bz4Y7EIZFYRxDzNpLDMnU2-olXfBQASAkmbmcB1Bk9JNiOAyj3AB1hNMnSdeMFmZA_lXW2p-r4nSme5UPOn6ft2Y9onwez8L0h5il5XzhK33QH27feCIRoFQj9jeQSqXrVJ_mra2sengrZJ9zXXV8kJ-8E7CAjeNidLrwAVzqbwkdKhS9HH0ZC1LcFJcWXOGfCS_Poa4RZPul-teMOBwWLWUUsizdROJ1N5SOwoCg" />
                                     <div
-                                        class="w-8 h-4 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-primary">
+                                        class="absolute bottom-0 right-0 h-2.5 w-2.5 bg-secondary border-2 border-white rounded-full">
                                     </div>
                                 </div>
-                                <span class="text-[11px] font-bold text-secondary">Allow automated status</span>
-                            </label>
-                        </div>
-                    </section>
-                    <!-- Filters Section -->
-                    <section
-                        class="bg-surface-container-low rounded-[1.5rem] p-6 space-y-6 border border-outline-variant/10">
-                        <h3 class="text-lg font-black font-headline tracking-tight text-on-surface">Calendar Settings
-                        </h3>
-                        <div>
-                            <p class="text-[10px] uppercase tracking-widest text-secondary font-bold mb-3">Project
-                                Calendars</p>
-                            <div class="space-y-2">
-                                <label class="flex items-center gap-3 cursor-pointer group">
-                                    <input checked=""
-                                        class="w-4 h-4 rounded text-primary border-outline-variant focus:ring-primary/20"
-                                        type="checkbox" />
-                                    <span
-                                        class="text-sm font-medium text-secondary group-hover:text-on-surface transition-colors">Urban
-                                        Loft Tower</span>
-                                    <span class="ml-auto w-2 h-2 rounded-full bg-primary"></span>
-                                </label>
-                                <label class="flex items-center gap-3 cursor-pointer group">
-                                    <input checked=""
-                                        class="w-4 h-4 rounded text-primary border-outline-variant focus:ring-primary/20"
-                                        type="checkbox" />
-                                    <span
-                                        class="text-sm font-medium text-secondary group-hover:text-on-surface transition-colors">Skyline
-                                        Residence</span>
-                                    <span class="ml-auto w-2 h-2 rounded-full bg-tertiary"></span>
-                                </label>
-                            </div>
-                        </div>
-                        <div>
-                            <p class="text-[10px] uppercase tracking-widest text-secondary font-bold mb-3">Team
-                                Availability</p>
-                            <div class="space-y-3">
-                                <div
-                                    class="flex items-center justify-between group cursor-pointer p-1 rounded-lg hover:bg-white transition-colors">
-                                    <div class="flex items-center gap-3">
-                                        <div class="relative">
-                                            <img alt="Team Member" class="w-8 h-8 rounded-full"
-                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1YQdTUHVxRszAHz8TYEHkzRo6ROOFQalhaz27uHvqcLfL_f2sgWcLS0vfIHfyhFgwvghuhTVaMOcM7YkJoI9FPolIa6NGxmXItr5LFAsJAsur9cJn7OJgNiGgRKns3F6YDLpyzXFe_dB86ltNvLLqvjIooc2oa0iVKI2rnsa-47Y7ooJ61_gQdHTCQGo-flZEDvzDtILQR6WqOmS7CgNSJA76aFHj5vbuamYy2FndhMBKfgvreRoJx3Vw19wxGh13o9TnHFnjSh8" />
-                                            <div
-                                                class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-white status-available">
-                                            </div>
-                                        </div>
-                                        <div class="leading-none">
-                                            <p class="text-[11px] font-bold">Marcus</p>
-                                            <p class="text-[9px] text-tertiary font-medium">Available</p>
-                                        </div>
-                                    </div>
-                                    <span
-                                        class="material-symbols-outlined text-sm text-secondary opacity-0 group-hover:opacity-100">chat</span>
-                                </div>
-                                <div
-                                    class="flex items-center justify-between group cursor-pointer p-1 rounded-lg hover:bg-white transition-colors">
-                                    <div class="flex items-center gap-3">
-                                        <div class="relative">
-                                            <img alt="Team Member" class="w-8 h-8 rounded-full"
-                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnXmMx-RJDev2NF8tAu1QGk4f-o46pMaaauNfmt5QC9Zo1T8UN-TNBJqXiBpuHG0PWLhCQiBLrmE63gWh8EC1SM56qvY5_lK2G5BsqdnMZVS2bU0_dGwPQR0MIhUvXtUm8ATUGlYYMaGnGwcCkP1pmQ7GWsqfO7diimAzaM0CHfjxYhvpddAHgycCYuUFR37aiTakRSuQl7wf8ls5WQYi0da5u9XgcLlPuw9R4EiS8Qbb4p80-vGOlPfnl4vtGC1a7u__UEBd-HjU" />
-                                            <div
-                                                class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-white status-busy">
-                                            </div>
-                                        </div>
-                                        <div class="leading-none">
-                                            <p class="text-[11px] font-bold">Sarah</p>
-                                            <p class="text-[9px] text-error font-medium">In Meeting</p>
-                                        </div>
-                                    </div>
-                                    <span
-                                        class="material-symbols-outlined text-sm text-secondary opacity-0 group-hover:opacity-100">chat</span>
+                                <div>
+                                    <p class="text-xs font-bold text-on-surface">Mark Nguyen</p>
+                                    <p class="text-[10px] text-on-surface-variant">DevOps Engine</p>
                                 </div>
                             </div>
+                            <span
+                                class="text-[10px] font-bold px-2 py-0.5 bg-secondary-container/10 text-secondary rounded-full">In
+                                Meeting</span>
                         </div>
-                    </section>
-                    <!-- Upcoming Deadlines -->
-                    <section class="flex-1 space-y-4">
-                        <div class="flex items-center justify-between px-2">
-                            <h3 class="text-lg font-black font-headline tracking-tight text-on-surface">Near Deadlines
-                            </h3>
-                            <button class="text-xs font-bold text-primary hover:underline">View All</button>
-                        </div>
-                        <div class="space-y-3">
-                            <div
-                                class="bg-white p-4 rounded-2xl shadow-sm border border-outline-variant/10 hover:border-primary/30 transition-all cursor-pointer">
-                                <div class="flex items-start justify-between mb-2">
-                                    <span
-                                        class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-[10px] font-bold uppercase tracking-wider">High
-                                        Priority</span>
-                                    <span class="text-[10px] font-bold text-error">Today</span>
-                                </div>
-                                <h4 class="text-sm font-bold font-headline mb-1">Structural Review Alpha</h4>
-                                <p class="text-xs text-secondary mb-3">Final check for the Urban Loft project.</p>
-                                <div class="flex items-center gap-2">
-                                    <div class="flex -space-x-2">
-                                        <img alt="Assignee" class="w-6 h-6 rounded-full ring-2 ring-white"
-                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqw26N3rRkJO75g7VLd7D02OuIZg0aVutT6MxjFl0ME8Bhof3SLCVJp0v7opQK6NrQ5LU84R2V7kqz3_TkVcYj3fKrJABgjSPOteaPyM0rhr8rw162IRh1gaepIDGVJdC_sDcVCrgDMJyBQG06p8nidSY0wTBT_-jsJlqMITtABwaU7dYvPr-FtFg3k4S7keW7BDFrbyTs327K8Zg6nLy85TCJOH60msE3ZfOGQG2ynWA8s9PSI2q4AOyDsWxb0QJom_7iGYhzHc4" />
-                                        <img alt="Assignee" class="w-6 h-6 rounded-full ring-2 ring-white"
-                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsvV3yznC-ZRntcVwtz0Le7JAk63DGf20rzic3v1H9xgAAiUtE9KWYABmVT9K5Y4c6fLAA57EaIa62Wmh1-dwg5F-K-dTKZEb_0rna0xZW3tMWP15WvPOF3s_3bKcNajHyDoR64viTLNsSvTpHDLxW1_-Pu3UIINDKeTEwUOT9GGkNqQ-fUi1gmDceD8CfSd3456mcUNTdVhgjTEWkx_KdW2hqbHoLiA2Zx9uZaZQ9S54FbcLXDfd-BZCcuuXkSioicq4xmSOfvss" />
+                        <!-- Member 3 -->
+                        <div
+                            class="flex items-center justify-between p-2 rounded-lg bg-white/40 hover:bg-white transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="relative h-9 w-9 rounded-full">
+                                    <img class="w-full h-full object-cover rounded-full"
+                                        data-alt="portrait of an african american female executive in business attire with neutral background"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDj911wIskW9_27Zn64uyWiVWfV1mNHf05NdbV8wtMrxh_NnrfmV0GALoKNjf2TDMAwuzQDUxLDBh6nThHMKDo3XXRmnpbKW1R53Xi4KTfbbBZUbbwDT2MN_LSde51Eop6vuAxn3n1K5tpzs2OZE0sSwSTbn_66bjz_0KLN4BgCBIK8tGlZ0hRZg-Y6DxNm3zh839sSUL0Ndaoed5Q-9tmY9ScoGMFcF59XL7n9ALn743j1YBNnmquoMIuwVSlPyyO3bsG7oEFMXc" />
+                                    <div
+                                        class="absolute bottom-0 right-0 h-2.5 w-2.5 bg-tertiary border-2 border-white rounded-full">
                                     </div>
-                                    <span class="text-[10px] text-secondary font-medium">+2 more</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-on-surface">Sarah Jenkins</p>
+                                    <p class="text-[10px] text-on-surface-variant">CTO</p>
                                 </div>
                             </div>
+                            <span
+                                class="text-[10px] font-bold px-2 py-0.5 bg-tertiary-container/10 text-tertiary rounded-full">Busy</span>
                         </div>
-                    </section>
-                </div>
-            </div>
-        </main>
-    </div>
-    <!-- Floating Action Button for Tasks -->
-    <div class="fixed bottom-8 right-8 z-50">
+                    </div>
+                    <button
+                        class="w-full py-2 text-xs font-bold text-primary bg-primary/5 hover:bg-primary/10 rounded-lg transition-colors">View
+                        All Members</button>
+                </section>
+                <!-- Upcoming Task Overview -->
+                <section class="mt-auto pt-6 border-t border-outline-variant/20">
+                    <h3 class="font-headline font-bold text-xs uppercase tracking-widest text-outline mb-4">Task
+                        Priority</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="flex-grow bg-outline-variant/20 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-secondary h-full w-[35%]"></div>
+                            </div>
+                            <span class="text-[10px] font-black text-secondary w-8 text-right">35%</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="flex-grow bg-outline-variant/20 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-tertiary h-full w-[50%]"></div>
+                            </div>
+                            <span class="text-[10px] font-black text-tertiary w-8 text-right">50%</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="flex-grow bg-outline-variant/20 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-blue-500 h-full w-[15%]"></div>
+                            </div>
+                            <span class="text-[10px] font-black text-blue-600 w-8 text-right">15%</span>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </main>
+    <!-- Floating Action Button (Supressed as per logic for Focused Detail screens, but added here as per prompt's "Quick Add Event" requirement) -->
+    <div class="fixed bottom-8 right-8 md:hidden">
         <button
-            class="flex items-center gap-2 bg-gradient-to-br from-primary to-primary-container text-white p-4 rounded-full shadow-2xl shadow-primary/40 hover:scale-110 active:scale-95 transition-all group">
-            <span class="material-symbols-outlined group-hover:rotate-90 transition-transform"
-                style="font-variation-settings: 'FILL' 1;">add</span>
-            <span class="font-bold text-sm pr-2">Add Event</span>
+            class="h-14 w-14 rounded-full bg-primary-container text-white shadow-xl flex items-center justify-center hover:scale-105 transition-transform">
+            <span class="material-symbols-outlined text-2xl">add</span>
         </button>
     </div>
-    <!-- Simple Quick Create Prompt (Hidden by default) -->
-    <div
-        class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 bg-white rounded-2xl shadow-2xl z-[100] p-6 border border-outline-variant/20">
-        <div class="flex justify-between items-center mb-4">
-            <h3 class="font-bold font-headline">Quick Task</h3>
-            <button class="text-secondary hover:text-on-surface"><span
-                    class="material-symbols-outlined">close</span></button>
-        </div>
-        <input class="w-full border-outline-variant/30 rounded-lg text-sm mb-4 focus:ring-primary focus:border-primary"
-            placeholder="What needs to be done?" type="text" />
-        <div class="flex gap-2 justify-end">
-            <button
-                class="px-4 py-2 text-xs font-bold text-secondary hover:bg-surface-container rounded-lg">Cancel</button>
-            <button class="px-4 py-2 text-xs font-bold bg-primary text-white rounded-lg shadow-md">Create Task</button>
-        </div>
-    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000/api';
+        const token = localStorage.getItem('auth_token');
+        if (!token) window.location.href = 'login.html';
+
+        async function api(method, path) {
+            const res = await fetch(API_BASE + path, {
+                method,
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (res.status === 401) { localStorage.clear(); window.location.href = 'login.html'; }
+            if (!res.ok) throw new Error('API Error');
+            return res.json();
+        }
+
+        // State
+        const today = new Date();
+        let currentYear = today.getFullYear();
+        let currentMonth = today.getMonth(); // 0-indexed
+
+        const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const priorityColors = { low: '#3b82f6', medium: '#705d00', high: '#b7131d', critical: '#dc2626' };
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function getMonthRange(year, month) {
+            const start = new Date(year, month, 1);
+            const end = new Date(year, month + 1, 0);
+            return {
+                startDate: start.toISOString().split('T')[0],
+                endDate: end.toISOString().split('T')[0]
+            };
+        }
+
+        function buildDayCells(year, month, tasksByDate) {
+            const firstDay = new Date(year, month, 1);
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const todayStr = today.toISOString().split('T')[0];
+            // Monday = 0 offset
+            let startOffset = (firstDay.getDay() + 6) % 7; // 0=Mon
+
+            const cells = [];
+            // Pad previous month days
+            const prevMonthDays = new Date(year, month, 0).getDate();
+            for (let i = startOffset - 1; i >= 0; i--) {
+                const day = prevMonthDays - i;
+                cells.push(`<div class="bg-surface-container-lowest p-2 min-h-[100px] opacity-30 text-xs font-medium">${day}</div>`);
+            }
+
+            // Current month days
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const isToday = dateStr === todayStr;
+                const dayTasks = tasksByDate[dateStr] || [];
+                const dayNum = isToday
+                    ? `<span class="inline-flex items-center justify-center w-6 h-6 bg-primary text-white text-xs font-bold rounded-full">${d}</span>`
+                    : `<span class="text-xs font-bold text-primary">${d}</span>`;
+                const taskChips = dayTasks.slice(0, 3).map(t => {
+                    const color = priorityColors[t.priority] || '#161574';
+                    return `<div class="px-2 py-0.5 text-[10px] font-bold rounded-r truncate" style="background:${color}15;color:${color};border-left:3px solid ${color}">${escapeHtml(t.title)}</div>`;
+                }).join('');
+                const moreLabel = dayTasks.length > 3 ? `<div class="text-[9px] text-outline mt-0.5">+${dayTasks.length - 3} more</div>` : '';
+                const ring = isToday ? 'ring-2 ring-primary/20 ring-inset' : '';
+                cells.push(`<div class="bg-surface-container-lowest p-2 min-h-[100px] ${ring}">${dayNum}<div class="mt-1 space-y-0.5">${taskChips}${moreLabel}</div></div>`);
+            }
+
+            // Pad to fill the grid (must be multiple of 7 after headers)
+            const totalCells = cells.length;
+            const remainder = totalCells % 7;
+            if (remainder !== 0) {
+                for (let d = 1; d <= 7 - remainder; d++) {
+                    cells.push(`<div class="bg-surface-container-lowest p-2 min-h-[100px] opacity-30 text-xs font-medium">${d}</div>`);
+                }
+            }
+            return cells.join('');
+        }
+
+        function buildDayHeaders() {
+            const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            return days.map((d, i) =>
+                `<div class="bg-surface-container-low py-3 text-center text-[10px] font-bold text-on-surface-variant tracking-widest uppercase ${i >= 5 ? 'text-secondary' : ''}">${d}</div>`
+            ).join('');
+        }
+
+        async function renderCalendar() {
+            const title = document.getElementById('calendar-title');
+            const grid = document.getElementById('calendar-grid');
+
+            title.textContent = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
+            grid.innerHTML = buildDayHeaders() + '<div class="col-span-7 flex items-center justify-center py-8 text-slate-400 text-sm">Loading tasks...</div>';
+
+            const { startDate, endDate } = getMonthRange(currentYear, currentMonth);
+            let tasks = [];
+            try {
+                const data = await api('GET', `/tasks?startDate=${startDate}&endDate=${endDate}`);
+                tasks = Array.isArray(data) ? data : (data.items || []);
+            } catch { }
+
+            // Group tasks by date
+            const tasksByDate = {};
+            tasks.forEach(t => {
+                if (t.dueDate) {
+                    const d = t.dueDate.split('T')[0];
+                    if (!tasksByDate[d]) tasksByDate[d] = [];
+                    tasksByDate[d].push(t);
+                }
+            });
+
+            grid.innerHTML = buildDayHeaders() + buildDayCells(currentYear, currentMonth, tasksByDate);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCalendar();
+
+            document.getElementById('btn-prev-month').addEventListener('click', () => {
+                currentMonth--;
+                if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+                renderCalendar();
+            });
+
+            document.getElementById('btn-next-month').addEventListener('click', () => {
+                currentMonth++;
+                if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+                renderCalendar();
+            });
+
+            document.getElementById('btn-logout').addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.clear();
+                window.location.href = 'login.html';
+            });
+        });
+    </script>
 </body>
 
 </html>

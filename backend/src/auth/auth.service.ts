@@ -41,7 +41,7 @@ export class AuthService {
         email: string;
         fullName: string;
         avatar: string | null;
-        role: 'admin' | 'member';
+        role: string;
     }) {
         const payload = {
             sub: user.id,

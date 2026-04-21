@@ -34,4 +34,8 @@ export class CreateTaskDto {
     @IsOptional()
     @IsUUID()
     assigneeId?: string;
+
+    @IsOptional()
+    @IsString({ each: true })
+    tags?: string[];
 }
